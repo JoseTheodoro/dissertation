@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="Three boxes joined by arrows: Input, Check, Output">
+  <rect width="640" height="160" fill="#ffffff"/>
+  <g fill="#f2f2f2" stroke="#333333" stroke-width="2">
+    <rect x="30" y="50" width="140" height="60"/>
+    <rect x="250" y="50" width="140" height="60"/>
+    <rect x="470" y="50" width="140" height="60"/>
+  </g>
+  <g stroke="#333333" stroke-width="2" fill="none">
+    <path d="M170 80h74M236 73l8 7-8 7M390 80h74M456 73l8 7-8 7"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="20" text-anchor="middle" fill="#222222">
+    <text x="100" y="87">Input</text>
+    <text x="320" y="87">Check</text>
+    <text x="540" y="87">Output</text>
+  </g>
+</svg>

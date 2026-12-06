@@ -1,0 +1,106 @@
+# Manuscript conventions
+
+How a manuscript is written down, so that any tool can open it. Statuses are defined in [PRINCIPLES](PRINCIPLES.md).
+
+## The file is the manuscript
+
+Approved in SPEC §4 and AS-IS in the theme:
+
+- Sources are plain Markdown files with local assets.
+- Every number, label and caption is text in the file.
+- Metadata selects a presentation. It never holds content.
+- File and folder names carry no meaning.
+- Viewing never changes a file. Notes were byte-identical after each round of testing.
+
+**One chapter per file** is the default convention, not a rule.
+
+The notation below comes from Obsidian's Markdown. Its quote-based blocks degrade well: a tool that does not know them still shows a quotation with the label and text. This portability was tested with Obsidian's Default theme, but not in other Markdown tools.
+
+## Chapter
+
+```markdown
+---
+cssclasses:
+  - dissertation-chapter
+---
+
+> [!chapter-number] 02
+
+# Theoretical Foundations
+
+## 2.1 Formal Systems
+```
+
+- The numeral is optional. To omit it, delete the whole line.
+- Each chapter has one H1, which is its title.
+- Section numbers are typed in the headings.
+
+`cssclasses` is an Obsidian property name. What matters to the design system is the document kind it selects.
+
+## Document kinds
+
+| Kind | Value | Intent | Status |
+|---|---|---|---|
+| Chapter | `dissertation-chapter` | Numeral, title, rule | AS-IS |
+| Wide | `dissertation-wide` | Full pane width, combines with other kinds | AS-IS |
+| Ordinary note | none | No manuscript styling | AS-IS |
+| Appendix | `dissertation-appendix` | Chapter-like title | AS-IS |
+| Part | `dissertation-part` | Larger title and spacing | AS-IS |
+| Cover | `dissertation-cover` | Centered title and authored details | AS-IS |
+| Abstract | `dissertation-abstract` | Quiet title | AS-IS |
+| Acknowledgments | `dissertation-acknowledgments` | Standard prose | AS-IS; needs no rule of its own |
+| Dedication | `dissertation-dedication` | Centered prose | AS-IS |
+| Bibliography | `dissertation-bibliography` | Compact entries, hanging indent when reading | AS-IS |
+| Paper | `dissertation-paper` | Article in one column | AS-IS |
+
+Each kind has a sample note in `example-vault/`. The appendix sample also uses the chapter kind.
+
+**MAN-H1 (HYPOTHESIS):** appendices and parts should get a numeral from their own kind. Today an appendix must also be marked as a chapter, because SPEC §4.1 limits the numeral to chapters. *Decision:* the owner may revise the SPEC.
+
+## Scientific blocks
+
+```markdown
+> [!theorem] Theorem 2.1 — Composition
+> The composition of two total functions is total.
+
+> [!proof] Proof
+> For each $a \in A$, both $f(a)$ and $g(f(a))$ are defined.
+>
+> $\square$
+```
+
+Label pattern: **Type Number — Name**. The number and the name are optional.
+
+Identifiers: `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture`, `proof`, `hypothesis`, `research-question`, `limitation`, `contribution`, `example`, `remark`, `algorithm`, `caption`.
+
+Identifiers stay in English. Labels can be in any language: `> [!theorem] Teorema 2.1 — Composição`.
+
+## Math, figures, tables and notes
+
+| Element | Source |
+|---|---|
+| Inline math | `$...$` |
+| Display math | `$$...$$`, also for wide fractions |
+| Figure | `![Description](relative/path.svg)` |
+| Caption | `> [!caption] Figure 2.1 — Text.`, right after the figure or table |
+| Table | Markdown table; the author sets the alignment |
+| Footnote | `[^1]` and `[^1]: Text.` |
+| Link | Relative Markdown links are preferred |
+| Bibliography entry | One paragraph per entry, typed by the author |
+
+The description of a figure is for people who cannot see it. The caption is for everyone, so they should not be the same text.
+
+## Numbering
+
+- **Approved for the theme:** all numbering is manual and intentional. Nothing is counted or renumbered.
+- **Pattern in the samples:** blocks, figures and tables use `chapter.item`. Each type keeps its own sequence.
+- **MAN-H2 (HYPOTHESIS):** an app could point out duplicate or skipped numbers without changing the text. *Test:* renumber a real chapter by hand and record the errors and the time it takes.
+
+## Not decided
+
+- Cross-references to a theorem, figure or equation.
+- Equation numbers.
+- Citations linked to bibliography entries.
+- A machine-readable order of files. The starter vault uses a Contents note with typed links.
+
+The theme leaves out automatic numbering and citation processing on purpose. That does not settle the question for a future app.

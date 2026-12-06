@@ -1,0 +1,307 @@
+# Validation results
+
+## T01 — Installable Paper / Graphite theme
+
+- Date: 2026-12-06
+- App: Obsidian 1.15.1 (installer 1.15.1, Electron 43.8.9)
+- OS: macOS 27.2.1
+- Viewport: 1440×900, emulated through DevTools
+- Vault: disposable copy of `example-vault/`, community plugins off
+
+The app ran as a second instance with its own profile and home folder, driven through the DevTools protocol. Typing and shortcuts were sent as DevTools input events. Theme and font size were changed through the controls in the Settings window, with scripted change events.
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC01 install, activate, light/dark, reopen | PASS | Theme persisted after quitting and reopening, once in each mode |
+| AC02 fallback font | PASS | Source Sans 3 is not installed; body text rendered in SF (`.SF NS`) |
+| AC02 preferred font | NOT RUN | Source Sans 3 is not installed; checklist step 10 |
+| AC02 interface and code fonts | PASS | Rendered as Inter Variable and JetBrains Mono |
+| AC02 font size setting | PASS | At 17px: leading 28.05px (1.65), H1 36.04px. At 20px: 33px and 42.4px. 17px persisted after reopening |
+| AC02 app zoom | NOT RUN | Belongs to the full AC02 check in T02 |
+| AC08 text, links, sidebar | PASS | Table below |
+| AC08 keyboard focus | PASS | Ring seen on links, checkboxes, buttons and File Explorer in both modes |
+| AC11 manifest and CSS | PASS | JSON parses; no `@import`, `url()`, remote address or `!important` |
+| AC11 offline | PASS | Reopened with traffic sent to a dead proxy; a test request failed and the theme loaded |
+| Reading, Live Preview, Source Mode | PASS | Same note opened in all three, in both modes |
+| Typing and shortcuts | PASS | Accented text, undo, redo, extend selection, select all, bold, find and `Cmd+E`. Run in Graphite, in Live Preview and Source Mode |
+| Disable theme (early AC10) | PASS | Default colors returned; note byte-identical to the repository copy |
+
+### Contrast
+
+Measured from computed colors in the app.
+
+| Pair | Paper | Graphite |
+|---|---|---|
+| Body text | 15.91 | 13.96 |
+| Secondary text on sidebar | 5.36 | 7.30 |
+| Active file in sidebar | 12.75 | 12.32 |
+| Link | 12.63 | 11.40 |
+| Unresolved link | 5.74 | 6.97 |
+| Selected text | 12.28 | 8.10 |
+| Primary button label | 12.63 | 11.40 |
+| Focus ring on canvas | 7.46 | 9.36 |
+| Checkbox border on canvas | 4.54 | 4.76 |
+
+Links are underlined and unresolved links are dashed. The active file is also semibold, because its background alone is a faint cue.
+
+### Screenshots
+
+In `screenshots/`, all from the disposable vault:
+
+- `t01-paper-reading.png`, `t01-paper-live-preview.png`
+- `t01-graphite-reading.png`, `t01-graphite-live-preview.png`
+- `t01-paper-focus-link.png`, `t01-paper-focus-explorer.png`
+- `t01-graphite-focus-link.png`, `t01-graphite-focus-explorer.png`
+
+### Decisions and limitations
+
+- The theme cannot default to 17px. Obsidian always writes `--font-text-size` inline on `body`, so the README recommends the setting instead.
+- Muted text measured 4.43 (Paper) and 4.05 (Graphite) on the selection color. Selected editor text and internal links now use the ink color.
+- `--text-faint` uses the muted color, because the native faint gray is below 4.5:1.
+- Custom accents still work. A dark purple and a yellow accent both kept a readable button label in each mode.
+- Selectors beyond variables: text inputs, `.checkbox-container.is-enabled`, `a:focus-visible`, `.cm-line ::selection`, `.internal-link::selection`, `.markdown-preview-view` and `.markdown-source-view`. All were checked in 1.15.1.
+- `minAppVersion` is 1.15.1 because it is the only version tested.
+- The manifest author is a placeholder and there is no license yet. Both block public release.
+- Windows, Linux and mobile: NOT RUN.
+
+## T02 — Editorial chapter writing
+
+Same date, app, OS and isolated setup as T01. Viewports: 1440×900 and 404×900, the second giving a 360px pane.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Title-only callout feasibility | PASS | Reading View and Live Preview render the same callout markup, with no empty content block. Authoring syntax unchanged |
+| AC02 ratios and leading | PASS | At 17px: numeral 72.08px, H1 36.04px, body leading 28.05px (1.65) |
+| AC02 font size and zoom | PASS | 12, 17, 24 and 30px at both widths; app zoom levels -1, 0 and 2 set through Electron |
+| AC02 fallback font | PASS | Same fallback as T01 |
+| AC02 preferred font | NOT RUN | Source Sans 3 is not installed; checklist step 11 |
+| AC03 numeral display | PASS | `1`, `02`, `100`, `IV` and `A` sit flush right in Live Preview; `02`, `100`, `IV` and `A` also in Reading View |
+| AC03 editing | PASS | Clicking the numeral opens its source. Numeral and title edited, then undone to the original text |
+| AC03 missing numeral, long title | PASS | No reserved space without the callout; the gap between numeral and title holds at every width |
+| AC03 Outline | PASS | Lists the real H1 and excludes the numeral |
+| AC04 Outline, sidebars, views | PASS | Outline click moved the cursor to 2.2; collapsing both sidebars widened the pane from 796 to 1396px, and the left one reopened |
+| AC04 right sidebar reopen | PASS | Checked during the T03 closing run: the pane went from 1396 to 1096px and back |
+| AC04 typing and undo | PASS | Accented typing, arrow keys through the numeral, and undo in Live Preview. Redo and selection shortcuts were covered in T01 |
+| AC04 Source Mode | PASS | Raw syntax shown with no chapter layout; editing was covered in T01 |
+| AC07 prose | PASS | No horizontal overflow at pane widths of 360, 465 (three-way split), 600 and 1396px |
+| Ordinary and embedding notes | PASS | No chapter styling leaks into an ordinary note, or into a note that embeds a chapter |
+| Wide note | PASS | 1308px column in a 1396px pane; the default column is 771px with the fallback font |
+| Readable line length off | PASS | Column grew to 1024px in a 1096px pane |
+| Note bytes | PASS | All vault notes identical to the repository after testing |
+
+Numeral contrast, calculated from the rendered color in Paper and the token in Graphite: 4.74 and 6.97.
+
+### Screenshots
+
+In `screenshots/`, with **Show inline title** off:
+
+- `t02-paper-reading.png`, `t02-paper-live-preview.png`
+- `t02-graphite-reading.png`, `t02-graphite-live-preview.png`, `t02-graphite-source.png`
+- `t02-paper-long-title.png`, `t02-paper-no-numeral.png`, `t02-paper-split.png`
+- `t02-paper-narrow-reading.png`, `t02-paper-narrow-live-preview.png`
+
+The `Embed Test` note visible in the sidebar was a temporary test note and is not in the repository.
+
+### DevTools findings
+
+- `cssclasses` are added to `.markdown-preview-view` and `.markdown-source-view`.
+- Reading View selectors: `.markdown-preview-sizer > .el-h1 > h1`, `.el-p > p` and `[class^="el-"]`. Child selectors keep embedded notes out of the layout.
+- Live Preview selectors: `.is-live-preview`, `.cm-line` and `.HyperMD-header-1`. Only padding, border and alignment change, never line margins.
+- Numeral: `.callout[data-callout="chapter-number"]`, `.callout-title`, `.callout-title-inner` and `.callout-icon`.
+- The numeral shrinks through a container query on the callout, so it follows the pane and not the window.
+
+### Decisions and limitations
+
+- The numeral layout applies only in `dissertation-chapter` notes, as SPEC §4.1 says. `Appendix A` therefore uses both classes.
+- A callout with no number shows Obsidian's own default title, "Chapter number".
+- Live Preview has more space around the title than Reading View, because it shows the blank source lines.
+- The bibliography hanging indent is limited to Reading View, so it does not interfere with editing.
+
+## T03 — Scientific writing components
+
+Same date, app, OS and isolated setup as T01. Fixture: `Scientific Stress Test`. Viewports were up to 9000px tall so that every section rendered.
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC05 scientific callouts | PASS | All 16 identifiers in SPEC §5.1, other than `chapter-number`, render in both views and modes |
+| AC05 folding | PASS | Native note and foldable theorem expanded and collapsed by click; both keep icon and arrow |
+| AC05 math, code, Mermaid | PASS | Inline and display math, proof, algorithm, fenced code and diagram all render |
+| AC05 copy code | PASS | The button passed the full five-line block to the clipboard call, which was intercepted to leave the system clipboard alone |
+| AC06 tables in Reading View | PASS | Three horizontal rules, no vertical rules, authored alignment kept |
+| AC06 tables in Live Preview | PASS | Cell edited, `Tab` to the next cell, row added, all undone. Drag handles present |
+| AC06 dragging rows or columns | PASS | One row and one column moved with the mouse; alignment followed the column, and undo restored the text |
+| AC06 figure and caption | PASS | 640×160 figure scales to a 313px column; captions 13.94px |
+| AC06 footnotes and links | PASS | Reference and return arrow jump to each other; a relative Markdown link opened its note |
+| AC06 external and wikilink clicks | PASS | The wikilink opened `References`. The external link requested the right address; the request was intercepted, so no browser opened |
+| AC06 bibliography | PASS | From T02, not retested |
+| AC07 stress | PASS | No note-level sideways scroll at 360px (17 and 24px text), 600px, 1396px (24px text) and in a two-way split, in both views |
+| AC08 contrast | PASS | Table below |
+| AC08 focus | PASS | Long equation and wide table show a focus ring in both modes |
+| Source Mode | PASS | Raw callouts and tables |
+| Default theme | PASS | Every authored title and number still shown |
+| Note bytes | PASS | All vault notes identical to the repository after testing |
+
+### Contrast
+
+Lowest value across Reading View and Live Preview.
+
+| Text | Paper | Graphite |
+|---|---|---|
+| Scientific block title | 15.91 | 13.96 |
+| Text on example surface | 14.21 | 12.32 |
+| Native warning title | 14.31 | 11.93 |
+| Caption | 5.74 | 6.97 |
+| Footnote marker | 5.74 | 6.97 |
+| Dimmest code token | 5.13 | 6.15 |
+
+### UX-001 — long equations
+
+- **Reproduced.** In Reading View, Obsidian does not contain a long equation. In a 360px pane the whole note scrolled sideways by 692px.
+- **Fixed in T03.** The equation now scrolls inside its own block, as Live Preview already did.
+- **Wider math blocks: tried, not included.** A test style let the equation use a 1227px block instead of the 771px column. In Reading View it fit completely. In Live Preview it fit too, but the note scrolled sideways by 151px. It cannot help when the pane is no wider than the column.
+- **Owner decision.** Wider math blocks would change the single-column layout in the SPEC. `dissertation-wide` already gives a whole note the full pane.
+
+### Screenshots
+
+In `screenshots/`. Each long view is split into parts 1 and 2:
+
+- `t03-paper-reading-*.png`, `t03-paper-live-preview-*.png`
+- `t03-graphite-reading-*.png`, `t03-graphite-live-preview-*.png`
+- `t03-paper-narrow-reading.png`, `t03-paper-narrow-live-preview.png`
+
+### Decisions and limitations
+
+- **T02 regression fixed.** `72ch` was measured in each line's own font, so Live Preview code blocks were narrower than prose. All lines now share the 771px column.
+- Syntax highlighting is neutral: keywords are bold, comments and strings are muted.
+- Titles of native callouts use the ink color, because the orange warning title was hard to read in Paper. Icons and backgrounds keep their color.
+- Live Preview tables keep the native grid, which makes cells easier to edit.
+- Long code lines wrap, as they do natively.
+- Long inline math wraps at operators (MathJax 4.1.3). A wide inline fraction cannot wrap: in a 360px pane, a 476px fraction made the note scroll sideways by 147px in both views. The README recommends display math for that case. An earlier version of this entry wrongly said inline math never wraps; it had not been measured.
+- New selectors: `.callout-content`, `.el-div`, `.el-table`, `.math-block`, `mjx-container`, `.token.keyword`, `.cm-keyword` and `.HyperMD-codeblock`. All were seen in the 1.15.1 DOM or stylesheet.
+
+## Design system documentation
+
+Date: 2026-12-06. Documentation only: no theme, SPEC or vault file changed, and Obsidian was not run.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Token contrast recalculated | PASS | Matches the T01, T02 and T03 values for the same pairs |
+| `manifest.json` parses; no `!important`, `@import` or `url()` in the CSS | PASS | Static check |
+| Records compared with task claims | FAIL | Two gaps below |
+
+- **Bibliography (T03, AC06):** the PASS cites T02, but T02 has no such check and there is no capture. Treat it as NOT RUN.
+- **Layout classes (T02):** cover, part, abstract, acknowledgments, dedication and paper have sample notes but no recorded check.
+- **Inter (T01, AC02):** no installed copy was found. Obsidian ships the font, which explains why it rendered.
+- **Line length:** three full lines in `t02-paper-reading.png` hold 93, 100 and 103 characters, with the fallback font.
+
+To close the first two: open `References`, `Title Page`, `Part I`, `Abstract`, `Acknowledgments`, `Dedication` and `Paper` in Reading View and Live Preview, in both modes, and record the result.
+
+## T02 closing run — Source Sans 3
+
+Date: 2026-12-06. Same app, OS and kind of isolated setup as T01, with Source Sans 3.052 (variable) installed by the owner. Text size 17px.
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC02 preferred font | PASS | Reading View body is Source Sans 3 Regular and H1 is SemiBold. The numeral uses the same family in both views |
+| AC02 numeral weight | PASS after fix | 300 rendered exactly like 200. Now a true Light in both views and modes; the numeral's width with the fallback font did not change |
+| Column | PASS | 608px. Eleven full lines hold 77 to 88 characters, 82 on average |
+| Layout classes | PASS | Bibliography, cover, part, abstract, acknowledgments, dedication, paper and appendix, in both views and modes |
+| Cover and part spacing | PASS after fix | Reading View ignored the space above the title. It is now 68px, as in Live Preview |
+| AC06 bibliography | PASS | Hanging indent of 25.5px in Reading View, plain lines in Live Preview. Replaces the unsupported T03 entry |
+| AC07 stress | PASS | No sideways note scroll at 360 and 1396px, in both views, Paper only |
+| Note bytes | PASS | Compared after the main run; all vault notes identical to the repository |
+
+Two CSS changes, both to meet the SPEC:
+
+- `font-variation-settings: "wght" 300` on the chapter numeral.
+- Padding instead of top margin on cover and part titles, because Obsidian removes the top margin of the first heading.
+
+Notes:
+
+- The "Design system documentation" gaps about bibliography and layout classes are closed.
+- The narrower column makes long equations scroll sooner, which matters for UX-001.
+- Typing, undo and focus were not repeated, since neither change touches them.
+- The `Measure Test` note in the sidebar was temporary and is not in the repository.
+
+Screenshots: `t02-source-sans-{paper,graphite}-{reading,live-preview}.png`, `t02-source-sans-{paper,graphite}-layouts.png` (assembled from 16 real captures each, Reading View on the left) and `t03-source-sans-paper-reading.png` (cropped).
+
+## T04 — Starter vault and personal-use release
+
+- Date: 2026-12-06
+- App: Obsidian 1.15.1 (Electron 43.8.9), macOS 27.2.1, Apple Silicon
+- Vault: fresh copy of `example-vault/` with no settings, community plugins off
+- Network: all traffic sent to a dead proxy for the whole run
+- Viewports: 1440×900 and 404×900 (a 360px pane), taller when a full note had to render
+
+The app ran as a second instance with its own profile. Clicks and typing were sent as DevTools input events. Theme, color mode, font size and layout settings were changed through the app's internal functions, not by clicking in Settings; T01 covers those controls.
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC01 install, modes, reopen, offline | PASS | Theme, mode and 17px kept after reopening, once in each mode |
+| AC02 fonts, size, zoom | PASS | Source Sans 3 from the T02 closing run. Sizes 12, 17, 24 and 30px; zoom -1, 0 and 2 |
+| AC03 chapter | PASS | Numeral edited to `1`, `12`, `100`, `IV` and `A` in Live Preview, always flush right and above the title. 72px, or 51px in a 360px pane |
+| AC04 editing | PASS | Accented typing, undo, redo, selection, select all, bold and find, in Live Preview and Source Mode |
+| AC04 navigation | PASS | Outline click moved to 2.2. Both sidebars collapsed and reopened |
+| AC05 scientific blocks | PASS | All types render, with 14 formulas and the diagram. Note and theorem fold and unfold in both views. Copy passed all five lines to an intercepted clipboard call |
+| AC06 tables, figures, notes | PASS | Cell edited, row added, all undone. Figure keeps its proportions. Footnote link and return arrow work, and so do both kinds of internal link |
+| AC07 widths | PASS | No sideways note scroll in 24 combinations: four text sizes, panes of 360, 600 and 1396px, both views. Same in a two-way split |
+| AC08 contrast | PASS | Lowest visible text in Reading View: 5.13 in Paper and 6.15 in Graphite, apart from the large numeral at 4.74 in Paper |
+| AC08 focus | PASS | Equations, table, links, footnotes, checkboxes and properties show a ring in both modes |
+| AC09 links | PASS | All 14 links in `Contents` clicked. Every internal link resolves, except the two left unresolved on purpose |
+| AC09 template | PASS | Chapter template inserted with the native Templates plugin; the note matches the template |
+| AC09 Default theme | PASS | Every label and number shown; figure and table load |
+| AC10 uninstall | PASS | Theme folder removed and app reopened with Default. All vault files identical to the repository, after deleting the template test note |
+| AC11 manifest, CSS, network | PASS | JSON parses; no `!important`, `@import` or `url()`. The only remote request was the test probe, which failed |
+| AC11 documents | PASS | READMEs updated; `screenshot.png` is a real capture |
+| Windows, Linux, mobile, real IME | NOT RUN | Not available |
+
+**Verdict: ready for personal use on the tested Mac.** Not ready for public release: the manifest author is a placeholder and there is no license.
+
+### Notes
+
+- Not repeated from T03: dragging table rows and columns, and clicking an external link.
+- Live Preview contrast was scanned too. The scan reported hidden syntax characters as 1.0, so T03 remains the reference there.
+- Known limit: a wide inline fraction can still make a narrow note scroll sideways.
+- An early run typed into Obsidian's hover preview by mistake and changed two notes in the disposable vault. The vault was restored and the affected checks were repeated.
+- The task files are in the repository root, so the `tasks/` links in `TASKS.md` do not resolve. They were left where the owner put them.
+
+### Screenshots
+
+`t04-paper-introduction.png` (same as `screenshot.png`), `t04-graphite-introduction.png`, `t04-paper-contents.png`, `t04-graphite-live-preview.png` and `t04-default-theme.png`. The `08 From Template` note in some of them was temporary.
+
+## v1.0 closing audit
+
+Date: 2026-12-06. Same app, OS and isolated setup as T04. `theme.css` was not changed (SHA-1 `6153e8bb`, 377 lines). This section closes gaps left by earlier runs.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Body font in all modes | PASS | Source Sans 3 Regular in Reading View, Live Preview and Source Mode. Only Reading View had been confirmed |
+| Interface and code fonts | PASS | Inter Variable and JetBrains Mono |
+| Table row and column drag | PASS | One of each moved, alignment followed, undo restored the text |
+| External link | PASS | Click requested the right address; the request was intercepted |
+| Contrast, Live Preview and Source Mode | PASS | Lowest text: 5.13 in Paper, 6.15 in Graphite. The large numeral is 4.74 in Paper |
+| Embedded notes | PASS | Host and embedded note each keep their own layout, in both directions |
+| Appendix class alone | As designed | Title rule shown; the numeral stays at 17px without the chapter class |
+| Callout with no number | Known limit | Shows "Chapter number" |
+| Wide inline math at 360px | **Known limit, wider than recorded** | `\dfrac`, a square root and `\left( … \right)` made the note scroll sideways by 215 to 225px. Two ordinary `\frac` formulas fit |
+| Note bytes | PASS | Vault identical to the repository after the main audit run |
+| Owner's vault | Installed, NOT TESTED | Theme files identical to the repository. Activation, plugins and snippets were not checked |
+| Local links in documents | PASS after fix | The four task links in `TASKS.md` pointed to a missing folder |
+
+### Final acceptance matrix
+
+| ID | Result | Main evidence | Limits |
+|---|---|---|---|
+| AC01 | PASS | T01, T04 | |
+| AC02 | PASS | T02 closing run, T04, this audit | 17px is a setting, not a theme default |
+| AC03 | PASS | T02, T04 | |
+| AC04 | PASS | T01, T02, T04 | Real input methods (IME) not tested |
+| AC05 | PASS | T03, T04 | |
+| AC06 | PASS | T03, T02 closing run, this audit | Wide inline math can scroll the note |
+| AC07 | PASS | T02, T03, T04 | Passes for ordinary prose and the stress note, not for wide inline math |
+| AC08 | PASS | T01, T03, T04, this audit | High-contrast mode not tested |
+| AC09 | PASS | T04 | |
+| AC10 | PASS | T04 | |
+| AC11 | PASS | T01, T04 | Author is a placeholder and there is no license |
+
+Earlier entries stay as written. Where they disagree with this section, this section is current.
