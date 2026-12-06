@@ -305,3 +305,11 @@ Date: 2026-12-06. Same app, OS and isolated setup as T04. `theme.css` was not ch
 | AC11 | PASS | T01, T04 | Author is a placeholder and there is no license |
 
 Earlier entries stay as written. Where they disagree with this section, this section is current.
+
+## Public release preparation
+
+Date: 2026-12-06. No theme change, and Obsidian was not run.
+
+- The owner chose the MIT license and the author name Theodoro. `LICENSE` and `manifest.json` are updated, which closes the AC11 limit in the matrix above.
+- `screenshot.png` is the same T04 capture, reduced to 512×288.
+- The README now names every kind of inline math that does not wrap.

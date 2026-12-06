@@ -28,16 +28,16 @@ P1: single-note print/review styles, optional Style Settings, additional actual 
 
 **Before a public release**
 
-- [ ] Confirm the author name and the license.
-- [ ] Choose the GitHub account and which files to publish.
-- [ ] Make the first commit. Nothing is under version control yet.
-- [ ] Make a 512×288 version of `screenshot.png`, the size Obsidian recommends.
+- [x] Confirm the author name and the license: Theodoro, MIT.
+- [x] Choose the GitHub account and which files to publish: `JoseTheodoro/dissertation`, everything.
+- [x] Make the first commit.
+- [x] Make a 512×288 version of `screenshot.png`, the size Obsidian recommends.
 - [ ] Create a GitHub release and submit it at community.obsidian.md.
 
 **Housekeeping**
 
 - [ ] Move the task files to `tasks/`, as SPEC §2 says, and update the links above. Delete the duplicate `T01-installable-theme (1).md`.
-- [ ] Correct the README: roots and large brackets also fail to wrap, not only fractions.
+- [x] Correct the README: roots and large brackets also fail to wrap, not only fractions.
 
 **Candidates for v1.1**
 

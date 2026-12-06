@@ -1,6 +1,6 @@
 # Dissertation
 
-![Capítulo de exemplo no modo Paper](screenshot.png)
+![Capítulo de exemplo no modo Paper](validation/screenshots/t04-paper-introduction.png)
 
 Tema monocromático para escrever textos longos no Obsidian. Só CSS: sem plugins, build ou recursos remotos. Tem dois modos, Paper (claro) e Graphite (escuro).
 
@@ -94,7 +94,7 @@ Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `exam
 
 Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
 
-Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Uma fração larga não quebra e pode fazer a nota rolar para o lado, então use `$$` nesse caso.
+Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Frações largas, raízes e parênteses grandes (`\left( … \right)`) não quebram e podem fazer a nota rolar para o lado, então use `$$` nesses casos.
 
 `04 - Research Notes/Scientific Stress Test.md`, no vault de exemplo, mostra tudo isso junto.
 
@@ -118,6 +118,6 @@ Para conferir a fonte em uso, abra o DevTools (`Cmd+Option+I` no macOS, `Ctrl+Sh
 
 Testado somente no Obsidian 1.15.1 em macOS 27.2.1. Por isso o `minAppVersion` é 1.15.1; versões anteriores não foram testadas. Windows, Linux e celular também não. Os resultados estão em [validation/results.md](validation/results.md).
 
-## Antes de publicar
+## Licença
 
-O autor no `manifest.json` (`Local development`) é provisório, e a licença ainda não foi definida.
+[MIT](LICENSE), © 2026 Theodoro. As fontes não estão incluídas e têm licenças próprias.
