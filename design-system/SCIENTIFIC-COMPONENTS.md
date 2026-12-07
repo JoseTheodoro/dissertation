@@ -39,7 +39,7 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 | Display math is centered | AS-IS |
 | Long display math scrolls in its own block | AS-IS |
 | Long inline math wraps at operators | AS-IS (host) |
-| A wide inline fraction scrolls the whole note | AS-IS (host); breaks principle P4 |
+| Wide inline math (`\dfrac`, roots, large brackets) scrolls the whole note | AS-IS (host); breaks principle P4 |
 | Equation numbers | Not designed; the fixtures contain none |
 
 ### UX-001: long equations interrupt reading
@@ -53,6 +53,8 @@ The owner noticed this while writing inference rules: long equations break the f
 | Math is wider than prose by default | HYPOTHESIS `SCI-H1` |
 
 **SCI-H1 (HYPOTHESIS):** letting math exceed the prose column reduces mode switching. A prototype fit the test equation in a 1227px block. In the writing view, the note then scrolled sideways by 151px, for a reason nobody investigated. The prototype used the system font. In Source Sans 3 the column is 163px narrower, so equations scroll sooner. Extra width cannot help when the pane is no wider than the column. *Test:* write a real section with inference rules using three strategies (scroll, wider block, line breaking) and count the mode switches.
+
+**Gap in the evidence:** UX-001 is about long inference rules, but the only rule in the stress note is short and never overflows. The long fixture is a polynomial. A rule is one large fraction, so breaking it at operators may not be possible. T07 adds a wide rule before testing any layout.
 
 ## Tables
 
@@ -79,7 +81,7 @@ The grid was kept because native cell editing, row and column dragging, and undo
 | Figures and captions align left | AS-IS |
 | Authored colors are preserved | AS-IS |
 
-**SCI-H5 (HYPOTHESIS):** a caption should sit closer to its own object. In the [stress test](../validation/screenshots/t03-graphite-reading-2.png), the table caption is as far from its table as from the next one. *Test:* halve the space above captions and check that ownership is clear at a glance.
+**SCI-H5 (TO-BE, approved 2026-12-06 as D4, T09):** a caption should sit closer to its own object. In the [stress test](../validation/screenshots/t03-graphite-reading-2.png), the table caption is as far from its table as from the next one. *Test:* halve the space above captions and check that ownership is clear at a glance. Judge it on the table: `pipeline.svg` has about 47px of its own white space above and below the drawing.
 
 **SCI-H6 (HYPOTHESIS):** figures with a white background are too bright in Graphite. Any fix must leave authored colors intact. *Test:* compare the original, a softer frame and an author-supplied dark version.
 

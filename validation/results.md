@@ -313,3 +313,48 @@ Date: 2026-12-06. No theme change, and Obsidian was not run.
 - The owner chose the MIT license and the author name Theodoro. `LICENSE` and `manifest.json` are updated, which closes the AC11 limit in the matrix above.
 - `screenshot.png` is the same T04 capture, reduced to 512×288.
 - The README now names every kind of inline math that does not wrap.
+
+## v1.1 specification
+
+Date: 2026-12-06. Documentation only: `theme.css`, `manifest.json` and the vault did not change, and Obsidian was not run.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release matches the repository | PASS | SHA-256 of `theme.css` and `manifest.json` in GitHub release `1.0.0` equals the local files |
+| Token contrast recalculated | PASS | 13 of the 14 pairs in `TOKENS.md` match. `on-accent` on `accent` was not repeated; its colors are the same as `accent` on `canvas` |
+| Local links in documents | PASS | 61 links and their anchors resolve, vault excluded |
+| AC12 to AC17 | NOT RUN | v1.1 has not started |
+
+Found while reading the fixtures:
+
+- The stress note has no long inference rule, which is the case UX-001 describes. T07 adds one.
+- `pipeline.svg` has white space of its own, so it exaggerates the gap above its caption.
+
+## T05: preparation
+
+Date: 2026-12-06. Obsidian 1.15.1, macOS 27.2.1, 17px text, isolated instance with a copy of `example-vault/`. `theme.css` did not change. The owner's vault was only read (settings and plugin files, no notes).
+
+| Check | Result | Evidence |
+|---|---|---|
+| Width snippet | PASS | Column 608px without it and 541px with it. Prose and code match in both rendered views, and the stress note does not scroll sideways |
+| Numeral at 64ch | PASS after fix | The first snippet shrank it in a wide pane. Now 72px in a 1396px pane and 51px in a 360px pane, in both rendered views |
+| Theme School 0.2.1, **Live on** | **CONFLICT** | With an unedited preset, it sets 47 variables inline on `body`: 700px column, 16px text, system font, purple accent. The width snippet has no effect |
+| Owner's vault, settings | Conflict likely | Dissertation is selected and identical to `1.0.0`, but Theme School is enabled with **Live on**. Its effect there was not observed |
+| Other two plugins | No conflict found | Stylesheets read; not run |
+| Real-vault steps 1 to 4, writing sessions | NOT RUN | Owner |
+| Note bytes | PASS | Disposable notes identical to the repository |
+
+If Theme School was on when UX-001 was noticed, the theme was not being shown as designed. T05 should confirm the observation without it.
+
+## T05: real vault
+
+Date: 2026-12-07. Obsidian 1.15.1. Evidence: one capture from the owner, who replied "OK". It shows manuscript text, so it is not stored here.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Theme School conflict | Closed | The plugin is no longer installed (settings read) |
+| Long note in Paper | PASS | Source Sans 3, neutral colors, a column of about 608px and 28px leading, which matches 17px text |
+| Plugins still on | No conflict seen | Latex Suite and Typeset |
+| Long note in Graphite; accents, dead keys and undo | NOT CONFIRMED | Not visible in the capture |
+| `\not\models` | Host defect | The slash is misplaced in Dissertation and in Default, reproduced in an isolated vault. `\nvDash` is correct |
+| Writing sessions | 0 of 5 logged | |

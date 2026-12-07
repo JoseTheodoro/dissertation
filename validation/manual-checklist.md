@@ -69,7 +69,7 @@ For the vault you write in. Back it up first. No step here needs to change exist
 
 1. Select Dissertation. Set **Font size** to 17, and clear any custom **Text font** and **Accent color**.
 2. Open a long note you know well, in both color modes. Nothing is missing or unreadable.
-3. If something looks wrong, turn off CSS snippets, then community plugins, one at a time. Note which one caused it.
+3. Turn off Theme School, or any other plugin that restyles notes. If something still looks wrong, turn off CSS snippets, then community plugins, one at a time. Note which one caused it.
 4. Write for a few minutes in a new note with accents and dead keys. Undo works.
 5. While writing a chapter, note each switch between writing and reading, and why (UX-001).
 6. After a full chapter, decide whether the line length is comfortable.

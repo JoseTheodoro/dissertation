@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** implementation baseline  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15, R16 and R17 are approved, and R13 and R14 wait for T05.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -253,3 +253,72 @@ Each task produces one reviewable PR (or local diff if no remote authority), a s
 ## 9. Implementation order
 
 T01 (installable baseline) → T02 (writing and chapter) → T03 (science) → T04 (starter vault and release validation). See `TASKS.md` and `tasks/`. No task may introduce mandatory P1/P2 scope. Estimated 10–18 hours of active engineering for a personal-use MVP, assuming access to actual Obsidian for inspection/validation. This is not a delivery promise. Reduce nonessential cosmetic work before reducing editing safety or scientific readability.
+
+## 10. Version 1.1 (draft)
+
+Sections 1–9 stay in force. A requirement in §10.3 becomes part of the contract only when the owner records its decision in §10.4. The task that implements it then updates §§1–9. Status words are defined in [PRINCIPLES](design-system/PRINCIPLES.md#how-to-read-a-status).
+
+### 10.1 Direction (TO-BE, approved by the owner on 2026-12-06)
+
+- Scientific writing comes first. The theme is a working tool before it is a research project.
+- The theme is the first Dissertation product and the research environment for a future native macOS app on Apple Silicon.
+- v1.1 preserves the validated v1.0 behavior.
+- Evaluate a separate overflow strategy for math ([UX-001](UX-LEARNINGS.md)). Evaluation is approved; a wider layout is not.
+
+### 10.2 Baseline to preserve (AS-IS)
+
+The baseline is tag `1.0.0`, commit `746bd44`. Evidence is in the [final acceptance matrix](validation/results.md#final-acceptance-matrix).
+
+Every task that changes `theme.css` repeats these checks in a disposable vault, with Source Sans 3 at 17px:
+
+| ID | Check | Pass condition |
+|---|---|---|
+| K1 | Source | v1.0 notes need no edits, and their bytes are unchanged after viewing |
+| K2 | Editing | Accented typing, undo, redo and selection work around the changed element, in Live Preview and Source Mode |
+| K3 | Width | The stress note does not scroll sideways in panes of 360 and 1396px, in both rendered views |
+| K4 | Appearance | Real captures of the changed element in both views and both modes, compared by eye with the version before the task |
+| K5 | Isolation | `Ordinary Note` and an embedded chapter change only where the task says so |
+| K6 | Access | Focus rings are visible, and changed colors meet §3.1 |
+| K7 | Fallback | All text and numbers are readable in the Default theme; no `!important`, `@import` or `url()` in the CSS |
+
+### 10.3 Proposed requirements
+
+| ID | Outcome for the author | Task | Needs | Changes in §§1–9 if approved |
+|---|---|---|---|---|
+| R12 | The theme is proven in real writing, and friction is recorded | T05 | Nothing | None |
+| R13 | The line length suits a full day of reading | T06 | T05, D1 | §3.3: `72ch` |
+| R14 | A long inference rule can be read without leaving the text | T07 | T05, D1, D2 | §3.3 and §4.2: one opt-in class |
+| R15 | Appendices and parts can open with a numeral of their own | T08 | D3 | §4.1 and §5.1: numeral only in chapter notes |
+| R16 | Spacing shows which object a caption or title belongs to | T09 | D4 | None; §3.3 gives no value for these gaps |
+| R17 | A long chapter title does not outweigh its numeral in a narrow pane | T10 | D5 | §3.2: H1 at `2.12em` |
+
+**D1 and D2 are linked.** A narrower prose column makes equations scroll sooner, so line length is decided first.
+
+### 10.4 Owner decisions
+
+| ID | Question | Recommendation | Decide | Decision |
+|---|---|---|---|---|
+| D1 | Keep `72ch` (about 82 characters), or use `64ch` (about 73)? | None until both have been used | After T05 | Pending |
+| D2 | May display math be wider than prose? | Only as an opt-in per note, and only if `dissertation-wide` is not enough | After T05 | Pending |
+| D3 | May `dissertation-appendix` and `dissertation-part` show the large numeral? | Yes. Existing notes with both classes look the same | Any time | **Yes**, 2026-12-06 |
+| D4 | May captions sit closer to their object, and paper and bibliography titles get more space below? | Yes | Any time | **Yes**, 2026-12-06 |
+| D5 | May the chapter title shrink in narrow panes, as the numeral does? | Yes, if it can be done without disturbing the editor | Any time | **Yes**, on that condition, 2026-12-06 |
+
+A "no" closes the task without code. That is a valid result.
+
+### 10.5 Acceptance (v1.1)
+
+| ID | Task | Pass condition |
+|---|---|---|
+| AC12 | T05 | The real-vault check is recorded, at least five writing sessions are logged, and D1 and D2 are decided |
+| AC13 | T06 | The approved width is measured in both rendered views, and prose and code share one column |
+| AC14 | T07 | With the opt-in, a wide inference rule fits a 1396px pane in both views and the note does not scroll sideways. Without it, notes look like the approved T06 result |
+| AC15 | T08 | `A` and `I` appear as large numerals with only their own class, and notes without a numeral reserve no space |
+| AC16 | T09 | In Reading View, the gap above a caption is at most half the gap below it. Paper and bibliography titles have 28px below |
+| AC17 | T10 | In a 360px pane, the long-title fixture has a visibly larger numeral than title, in both views. Wide panes are unchanged |
+
+K1–K7 also apply to AC13–AC17. Each task lists its exact steps.
+
+### 10.6 Not in v1.1
+
+Everything out of scope in §1.1, the native app, print styles (R09), Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. The manifest stays at `1.0.0` until the owner asks for a release.
