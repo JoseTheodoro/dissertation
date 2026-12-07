@@ -10,11 +10,36 @@ Why a native app might be worth building, and what to learn first. Nothing here 
 
 The evidence so far is one observation by one author ([UX-001](../UX-LEARNINGS.md)). That is enough to experiment, but not enough to build.
 
+## From theme to app
+
+```text
+Dissertation for Obsidian v1.0          working product (AS-IS)
+        |
+        +-- Engineering research        design system, technical learnings
+        +-- UX research                 writing the Kanon dissertation
+        |
+Validated product knowledge             requirements grounded in experience
+        |
+Dissertation for macOS                  native, Apple Silicon (not started)
+```
+
+Engineering research has results. UX research has one observation, so it is the bottleneck, and [T05](../tasks/T05-writing-baseline.md) is the next step.
+
+**Proposed rule, not approved yet:** a finding becomes validated product knowledge when it has all four of these.
+
+1. It was seen in real writing, more than once.
+2. Its cause is known: the design, Obsidian or the author's setup.
+3. The cheapest fix in the theme was tried or ruled out.
+4. The owner recorded a decision.
+
+UX-001 does not meet the rule yet.
+
 ## Already decided
 
 | Decision | Source |
 |---|---|
 | The target is a native macOS app for Apple Silicon | Owner |
+| The theme is the first product and the research environment for the app; scientific writing comes first | Owner, 2026-12-06 |
 | The design system is its foundation and does not depend on Obsidian | Owner |
 | Source Sans 3 by default, monochromatic identity, ClassicThesis-inspired chapter opening | Owner, AGENTS |
 | Separate layout limits for prose and scientific components | Owner, UX-001 |
@@ -61,9 +86,9 @@ Stop when an answer makes the next step unnecessary.
 
 | # | Experiment | Answers | Needs |
 |---|---|---|---|
-| 1 | Read a full chapter in Source Sans 3 at 72ch and at 64ch. The font itself is [already verified](../validation/results.md) | TYP-H1, TYP-H3 | The author |
-| 2 | Write a real section in the theme for one week and note each mode switch and its cause | Is UX-001 frequent? | The author |
-| 3 | Show the same inference rules three ways: scroll, wider block, broken lines | SCI-H1, APP-H2, APP-H3 | A static mockup, as design input only |
+| 1 | Write and read in Source Sans 3 at 72ch and at 64ch (T05). The font itself is [already verified](../validation/results.md) | TYP-H1 | The author |
+| 2 | Write a real section in the theme and note each mode switch and its cause (T05) | Is UX-001 frequent? | The author |
+| 3 | Show the same inference rules three ways: scroll, wider block, broken lines. T07 covers the first two in Obsidian | SCI-H1, APP-H2, APP-H3 | A static mockup, as design input only |
 | 4 | Build a throwaway editor for one chapter with prose, one equation and one theorem | APP-H1, APP-H5 | Owner approval |
 | 5 | Open and save the example vault in that editor and compare bytes | APP-H4 | Experiment 4 |
 

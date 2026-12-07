@@ -1,6 +1,6 @@
 # Dissertation — Vertical implementation plan
 
-**Status:** T01 to T04 are complete, and v1.0 is ready for personal use on the tested Mac. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
+**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). v1.1 is specified and not started. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
 
 **Baseline:** SPEC v1.0. **Method:** tracer bullets; one task = one reviewable PR. Each task must leave an installable theme and a usable demo note. Run in order; no mandatory P1/P2 features.
 
@@ -32,19 +32,27 @@ P1: single-note print/review styles, optional Style Settings, additional actual 
 - [x] Choose the GitHub account and which files to publish: `JoseTheodoro/dissertation`, everything.
 - [x] Make the first commit.
 - [x] Make a 512×288 version of `screenshot.png`, the size Obsidian recommends.
-- [ ] Create a GitHub release and submit it at community.obsidian.md.
+- [x] Create a GitHub release. Its `theme.css` and `manifest.json` match commit `746bd44`.
+- [ ] Submit the theme at community.obsidian.md. Not confirmed from this repository.
 
 **Housekeeping**
 
 - [ ] Move the task files to `tasks/`, as SPEC §2 says, and update the links above. Delete the duplicate `T01-installable-theme (1).md`.
 - [x] Correct the README: roots and large brackets also fail to wrap, not only fractions.
 
-**Candidates for v1.1**
+## v1.1 plan (draft)
 
-None of these is approved or started. Evidence is in the [retrospective](docs/V1.0-RETROSPECTIVE.md).
+Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-version-11-draft). One task is one reviewable PR, and each leaves an installable theme.
 
-- Line length after a full chapter of real writing.
-- Layout for wide math (UX-001).
-- Numeral for appendices and parts without the chapter class.
-- Space around captions, and below paper and bibliography titles.
-- Title size in narrow panes.
+| Task | What the author gets | Needs | Who | Estimate | Gate | Status |
+|---|---|---|---|---|---|---|
+| [T05](tasks/T05-writing-baseline.md) | A theme proven in real writing, with friction recorded | Nothing | Owner | Normal writing time | AC12 | Started 2026-12-06 |
+| [T06](tasks/T06-prose-measure.md) | A comfortable line length | T05, D1 | Agent | 1h | AC13 | Waiting |
+| [T07](tasks/T07-long-math.md) | Long inference rules readable in place | T05, D1, D2; T06 if D1 changes the width | Agent | 3–5h | AC14 | Waiting |
+| [T08](tasks/T08-appendix-part-numerals.md) | Large numerals in appendices and parts | D3 | Agent | 1–3h | AC15 | Ready |
+| [T09](tasks/T09-ownership-spacing.md) | Captions and titles that clearly belong to their content | D4 | Agent | 1–2h | AC16 | Ready |
+| [T10](tasks/T10-narrow-titles.md) | Balanced chapter openings in narrow panes | D5 | Agent | 1–3h | AC17 | Ready |
+
+- T08, T09 and T10 do not depend on T05 or on each other.
+- An agent cannot run T05 and must not start a waiting task until its decision is recorded in SPEC §10.4.
+- Writing comes first. If time is short, do T05 and skip the rest.

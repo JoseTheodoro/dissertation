@@ -64,7 +64,7 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 | §5.1: built-in callouts keep native semantics | Titles use ink; icon and background keep color | Orange title was hard to read in Paper | Validated decision |
 | §5.2: syntax colors | Neutral; keywords bold | Legibility on the code surface | Contrast is validated; usefulness while coding is a hypothesis |
 | §7: separate responsive section | Responsive rules sit beside what they change | Only one query exists | Observed fact |
-| §2: `tasks/`, `LICENSE` | Missing | Task files are in the root; the license needs the owner | Unresolved issue |
+| §2: `tasks/` | T01 to T04 are in the root; v1.1 tasks are in `tasks/` | The owner put the first four there | Unresolved issue |
 
 ## 3. Obsidian limitations
 
@@ -165,6 +165,10 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 
 **6.5 Inline math slightly overhangs its line.**
 - Observed fact: after we removed the last paragraph's margin inside callouts, those with inline math grew vertical scrollbars.
+
+**6.6 `\models` uses a fallback glyph.**
+- Technical limitation: in MathJax 4.1.3 as shipped with Obsidian 1.15.1, `\models` becomes U+22A7, drawn small in a fallback font. `\not\models` puts the slash against the symbol before it. The Default theme does the same.
+- Observed fact: `\vDash`, `\nvDash` and `\not\vDash` render correctly. Found in the owner's real writing (T05), not by the fixtures.
 
 ## 7. Workarounds and technical debt
 

@@ -55,7 +55,7 @@ Approved in SPEC §3.2 and followed by the theme:
 - **AS-IS:** the author can turn the limit off, or opt out for one note.
 - **Rule learned:** measure the column once, in the manuscript font. When each line measured its own `ch`, code blocks came out narrower than prose.
 
-**TYP-H1 (HYPOTHESIS):** 72ch is slightly too wide for long reading. A common guideline is 45 to 75 characters, and 72ch gives 82. In Source Sans 3, 60ch gives about 67 and 64ch about 72. A narrower column also makes equations scroll sooner. *Test:* read a full chapter at 72ch and at 64ch.
+**TYP-H1 (HYPOTHESIS):** 72ch is slightly too wide for long reading. A common guideline is 45 to 75 characters, and 72ch gives 82. In Source Sans 3, 60ch would give about 68 and 64ch about 73, scaled from the 72ch measurement. A narrower column also makes equations scroll sooner. *Test:* write and read at 72ch and at 64ch, as [T05](../tasks/T05-writing-baseline.md) describes.
 
 ## Chapter opening
 
@@ -80,7 +80,7 @@ Body text begins here.
 
 **AS-IS (host):** the gap between numeral and title is 14px when reading and 28px when writing. The larger one comes from a visible blank source line. A new app needs one value.
 
-**TYP-H2 (HYPOTHESIS):** the title should also shrink in narrow panes. At 360px a long title fills six lines and [outweighs the numeral](../validation/screenshots/t02-paper-narrow-reading.png). *Test:* try an H1 ratio between 1.6 and 1.8 at 360px.
+**TYP-H2 (TO-BE, approved 2026-12-06 as D5, T10, if the editor is not disturbed):** the title should also shrink in narrow panes. At 360px a long title fills six lines and [outweighs the numeral](../validation/screenshots/t02-paper-narrow-reading.png). *Test:* try an H1 ratio between 1.6 and 1.8 at 360px.
 
 **TYP-H3 (HYPOTHESIS):** weight 300 keeps the numeral quiet and readable in Source Sans 3. *Test:* compare 200, 300 and 400 in both modes.
 
@@ -96,4 +96,4 @@ Body text begins here.
 
 The behavior is approved in SPEC §4.2. The exact ratios were chosen during implementation.
 
-**TYP-H4 (HYPOTHESIS):** paper and bibliography titles need more space below when reading. The gap is 14px in a paper and 9px in a bibliography, against 28px in a chapter. *Test:* compare with 28px.
+**TYP-H4 (TO-BE, approved 2026-12-06 as D4, T09):** paper and bibliography titles need more space below when reading. The gap is 14px in a paper and 9px in a bibliography, against 28px in a chapter. *Test:* compare with 28px.

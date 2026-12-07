@@ -55,7 +55,7 @@ cssclasses:
 
 Each kind has a sample note in `example-vault/`. The appendix sample also uses the chapter kind.
 
-**MAN-H1 (HYPOTHESIS):** appendices and parts should get a numeral from their own kind. Today an appendix must also be marked as a chapter, because SPEC §4.1 limits the numeral to chapters. *Decision:* the owner may revise the SPEC.
+**MAN-H1 (TO-BE, approved 2026-12-06 as D3):** appendices and parts get a numeral from their own kind. Today an appendix must also be marked as a chapter, because SPEC §4.1 limits the numeral to chapters. *Task:* [T08](../tasks/T08-appendix-part-numerals.md).
 
 ## Scientific blocks
 
@@ -80,7 +80,8 @@ Identifiers stay in English. Labels can be in any language: `> [!theorem] Teorem
 | Element | Source |
 |---|---|
 | Inline math | `$...$` |
-| Display math | `$$...$$`, also for wide fractions |
+| Display math | `$$...$$`, also for wide fractions, roots and large brackets |
+| Satisfaction (⊨, ⊭) | `\vDash` and `\nvDash`; Obsidian 1.15.1 draws `\models` and `\not\models` badly |
 | Figure | `![Description](relative/path.svg)` |
 | Caption | `> [!caption] Figure 2.1 — Text.`, right after the figure or table |
 | Table | Markdown table; the author sets the alignment |

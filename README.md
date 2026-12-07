@@ -4,7 +4,7 @@
 
 Tema monocromático para escrever textos longos no Obsidian. Só CSS: sem plugins, build ou recursos remotos. Tem dois modos, Paper (claro) e Graphite (escuro).
 
-Estado: pronto para uso pessoal no ambiente testado (veja [Compatibilidade](#compatibilidade)). Ainda não é um lançamento público.
+Estado: [versão 1.0.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0), testada em um único ambiente (veja [Compatibilidade](#compatibilidade)).
 
 ## Instalação
 
@@ -95,6 +95,8 @@ Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `exam
 Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
 
 Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Frações largas, raízes e parênteses grandes (`\left( … \right)`) não quebram e podem fazer a nota rolar para o lado, então use `$$` nesses casos.
+
+Para satisfação lógica, prefira `\vDash` e `\nvDash`. No Obsidian 1.15.1, `\models` sai pequeno e `\not\models` desloca o traço da negação, em qualquer tema.
 
 `04 - Research Notes/Scientific Stress Test.md`, no vault de exemplo, mostra tudo isso junto.
 
