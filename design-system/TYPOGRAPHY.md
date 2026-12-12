@@ -96,4 +96,4 @@ Body text begins here.
 
 The behavior is approved in SPEC §4.2. The exact ratios were chosen during implementation.
 
-**TYP-H4 (TO-BE, approved 2026-12-06 as D4, T09):** paper and bibliography titles need more space below when reading. The gap is 14px in a paper and 9px in a bibliography, against 28px in a chapter. *Test:* compare with 28px.
+**TYP-H4 (AS-IS when reading, since T09):** paper and bibliography titles have 28px below, like a chapter.

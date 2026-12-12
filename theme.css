@@ -227,6 +227,10 @@ body {
   --h1-size: 1.47em;
 }
 
+:is(.dissertation-paper, .dissertation-bibliography) > .markdown-preview-sizer > .el-h1 > h1 {
+  margin-block-end: 1.65rem;
+}
+
 :is(.dissertation-cover, .dissertation-part) > .markdown-preview-sizer > .el-h1 > h1 {
   /* Obsidian removes the top margin of the first heading. */
   margin-block-end: 2rem;
@@ -325,6 +329,12 @@ body {
   --callout-title-weight: 400;
   color: var(--diss-muted);
   font-size: 0.82em;
+}
+
+/* Tables and figures already leave a gap below. The small margin keeps the
+   caption off the scrollbar of a wide table. */
+.markdown-preview-view .callout[data-callout="caption"] {
+  margin-block: 0.2rem 2rem;
 }
 
 /* Tables, code and math */

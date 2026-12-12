@@ -63,6 +63,14 @@ Use a fresh copy of `example-vault/`, with no `.obsidian` folder.
 8. Select the Default theme. All text, numbers and figures are still there.
 9. Delete `.obsidian/themes/Dissertation` and reopen. Compare the notes with the repository, apart from the ones you created or edited.
 
+## T09
+
+In Reading View, with **Font size** at 17.
+
+1. `Scientific Stress Test`, 99.6 and 99.7: each caption is clearly closer to its own table or figure than to what follows.
+2. Add a caption below the wide table. It does not touch the scrollbar. Undo.
+3. `Paper` and `References`: the space below the title looks like the space below a chapter title.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.
