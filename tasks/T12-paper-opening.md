@@ -1,6 +1,6 @@
 # T12: Paper opening
 
-**Status:** draft, waiting for D6 and D7. **Requirement:** R19. **Estimate:** 2–3h. **PR title:** `feat: add an article opening to paper notes`.
+**Depends on:** D6 and D7, approved 2026-12-12. **Requirement:** R19. **Estimate:** 2–3h. **PR title:** `feat: add an article opening to paper notes`.
 
 ## User story
 
@@ -18,8 +18,6 @@ As a researcher, I start a paper with its title, authors and abstract, and it lo
 - **D7:** inside paper notes only, reduce H2 to about 1.25 and H3 to about 1.08. Pick the values from captures.
 - Extend the `Paper` fixture and `Templates/Paper.md`: authors, abstract, contributions, one theorem with proof, an empty results table and limitations. Placeholders only.
 - Update SPEC §4.2 and §5.1, the README and `MANUSCRIPT-CONVENTIONS.md`.
-
-A prototype of both worked in both views and modes on 2026-12-12. It was not kept in the repository.
 
 Out of scope: two columns, conference styles, and these callouts outside paper notes.
 

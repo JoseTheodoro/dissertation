@@ -89,7 +89,7 @@ Body text begins here.
 | Kind | Title | Status |
 |---|---|---|
 | Part | 2.8, extra space | AS-IS |
-| Paper | 1.76, centered | AS-IS |
+| Paper | 1.76, centered; H2 at 1.25 and H3 at 1.08 | AS-IS |
 | Abstract | 1.47 | AS-IS |
 | Cover | 2.12, centered, extra space | AS-IS |
 | Appendix | Same as chapter | AS-IS |

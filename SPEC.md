@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R18 are approved, R13 and R14 wait for T05, and R19 to R21 are drafts for papers.  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R19 are approved, R13 and R14 wait for T05, and R20 and R21 are drafts for papers.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -157,7 +157,7 @@ Large chapter numeral is the explicit title of a native custom callout, not deri
 | `dissertation-part` | Larger heading/spacing, optional explicitly authored Roman numeral |
 | `dissertation-bibliography` | Compact bibliography; hanging indent for ordinary bibliography paragraphs when safely scoped |
 | `dissertation-appendix` | Chapter-like headings, manual appendix identifiers |
-| `dissertation-paper` | Editorial article presentation, one column |
+| `dissertation-paper` | Editorial article presentation, one column. Centered title at 1.76em, H2 at 1.25em, H3 at 1.08em; `authors` and `abstract` blocks (§5.1) |
 | `dissertation-wide` | Expanded content column, may be combined with another class |
 
 Reading View and Live Preview should be visually consistent where native rendering permits. Source Mode preserves syntax, text editing, selection, cursor positioning and line wrapping. Visual parity is not required for raw syntax. Only suppress redundant decorative icons on known scientific non-foldable callouts; do not hide collapse controls or editable source. Do not restyle properties, unrelated plugins or every nested heading via broad selectors.
@@ -176,6 +176,7 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 | `example`, `remark`, `algorithm` | Subtle surface or divider, consistent rhythm |
 | `caption` | Small, muted, unboxed authored caption; scoped to exact identifier |
 | `chapter-number` | Special layout only in chapter-class notes (see §4) |
+| `authors`, `abstract` | Special layout only in paper-class notes: centered names with muted affiliation, and a slightly indented abstract. Elsewhere they stay native |
 
 ```markdown
 > [!theorem] Theorem 2.1 — Composition
@@ -307,8 +308,8 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | D3 | May `dissertation-appendix` and `dissertation-part` show the large numeral? | Yes. Existing notes with both classes look the same | Any time | **Yes**, 2026-12-06 |
 | D4 | May captions sit closer to their object, and paper and bibliography titles get more space below? | Yes | Any time | **Yes**, 2026-12-06 |
 | D5 | May the chapter title shrink in narrow panes, as the numeral does? | Yes, if it can be done without disturbing the editor | Any time | **Yes**, on that condition, 2026-12-06 |
-| D6 | In paper notes, may `authors` become a new block and the built-in `abstract` lose its box and icon? | Yes, in paper notes only | Any time | Pending |
-| D7 | In paper notes, may H2 and H3 be smaller (about 1.25 and 1.08)? | Yes | Any time | Pending |
+| D6 | In paper notes, may `authors` become a new block and the built-in `abstract` lose its box and icon? | Yes, in paper notes only | Any time | **Yes**, 2026-12-12 |
+| D7 | In paper notes, may H2 and H3 be smaller (about 1.25 and 1.08)? | Yes | Any time | **Yes**, 2026-12-12 |
 | D8 | May labels sit closer to their text in scientific blocks? | Yes | Any time | Pending |
 | D9 | May a typed `$\square$` at the end of a proof align right, using an internal MathJax attribute? | Yes. If the attribute changes, the mark returns to today's position | Any time | Pending |
 

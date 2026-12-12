@@ -77,6 +77,13 @@ In Reading View, with **Font size** at 17.
 2. Press Tab through 99.4. The focus ring appears on the long equations and skips (99.1).
 3. In Live Preview, click the long numbered equation, edit it and undo.
 
+## T12
+
+1. Create a note from `Templates/Paper.md`. Authors and abstract have no box or icon, in both views and both modes.
+2. The title, section, subsection and body text are clearly different sizes, also in a narrow pane.
+3. In Live Preview, type with accents in the author names and in the abstract. Undo.
+4. In a note without `dissertation-paper`, `> [!abstract]` keeps its color and icon.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.

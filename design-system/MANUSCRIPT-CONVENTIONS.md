@@ -51,7 +51,7 @@ cssclasses:
 | Acknowledgments | `dissertation-acknowledgments` | Standard prose | AS-IS; needs no rule of its own |
 | Dedication | `dissertation-dedication` | Centered prose | AS-IS |
 | Bibliography | `dissertation-bibliography` | Compact entries, hanging indent when reading | AS-IS |
-| Paper | `dissertation-paper` | Article in one column | AS-IS |
+| Paper | `dissertation-paper` | Article in one column, with authors and abstract | AS-IS |
 
 Each kind has a sample note in `example-vault/`. The appendix sample also uses the chapter kind.
 
@@ -72,6 +72,16 @@ Each kind has a sample note in `example-vault/`. The appendix sample also uses t
 Label pattern: **Type Number — Name**. The number and the name are optional.
 
 Identifiers: `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture`, `proof`, `hypothesis`, `research-question`, `limitation`, `contribution`, `example`, `remark`, `algorithm`, `caption`.
+
+A paper opens with two more blocks, styled only in paper notes:
+
+```markdown
+> [!authors] First Author and Second Author
+> Institution
+
+> [!abstract] Abstract
+> One short passage.
+```
 
 Identifiers stay in English. Labels can be in any language: `> [!theorem] Teorema 2.1 — Composição`.
 
