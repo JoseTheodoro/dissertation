@@ -220,8 +220,9 @@ HOME="$T/home" /Applications/Obsidian.app/Contents/MacOS/Obsidian \
 | At 404px wide, an open sidebar causes false overflow | Collapse both sidebars first |
 | The isolated app can freeze waiting for the macOS Keychain (seen on 2026-12-07) | Add `--use-mock-keychain` |
 | Setting `--font-text-size` by hand leaves `rem` at 16px | Set `baseFontSize` and call `app.updateFontSize()` |
-| Scripted typing lands after the block if the test window has no focus, in any theme | Check `document.hasFocus()` first |
+| Scripted typing lands after the block if the test window has no focus, in any theme | Turn on `Emulation.setFocusEmulationEnabled` in the DevTools protocol |
 | The test window can take the keyboard from the person at the Mac | Compare note bytes at the end, and avoid running while someone types |
+| Hover previews are missed after a short wait | Wait 1.5s; with 1.1s, whole runs found none |
 | Live Preview remembers the cursor, so a clicked equation stays open in later captures | Restart the app before comparing images |
 | Captures carry a color profile | Never read token colors from pixels |
 | `getComputedStyle` reports the requested font weight | Compare text width, or check the rendered font |

@@ -31,9 +31,7 @@ Say what problem the paper solves and why it matters.
 > State the theorem.
 
 > [!proof] Proof
-> Write the argument.
->
-> $\square$
+> Write the argument. $\square$
 
 ## 4 Evaluation
 

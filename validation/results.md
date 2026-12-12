@@ -508,3 +508,33 @@ Gap between a label and its text, the same at 360 and 1396px:
 **Known limit:** if the last paragraph of a proof has text after `$\square$`, the mark still moves right, because CSS cannot see that text.
 
 Screenshots, from real captures with the old version on the left: `t13-{paper,graphite}-reading-before-after.png` and `t13-{paper,graphite}-live-preview-before-after.png`. Also `t13-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview), and `t13-mark-next-line.png`.
+
+## T14: references, equations and algorithms
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary note with 14 link formats. Isolated instance, offline
+- Change: documentation, examples in `Paper` and identifiers in `References`. `theme.css` did not change
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC21 hover | PASS | All 7 links in `Paper` show the right target, in both rendered views, in Dissertation and in Default. Live Preview was tested with Cmd held |
+| AC21 click | PASS | All 7 open the right note and highlight the target, in view, in both themes. Tested in Reading View |
+| AC21 identifiers hidden | PASS | None visible in Reading View |
+| Figure identifier | PASS | Hover and click, in the temporary note |
+| Width | PASS | `Paper` does not scroll sideways at 360 and 1396px, in both rendered views |
+| Note bytes | PASS | All notes identical to the originals after testing |
+| Paper template | NOT RUN | The mark moved to the last line, as documented. The template was not inserted again |
+| Ctrl on Windows and Linux; other Markdown tools | NOT RUN | Not available |
+
+Citation formats that were rejected:
+
+| Source | Problem |
+|---|---|
+| `[[References#^author-a\|[1]]]` | The closing bracket stays outside the link |
+| `[[[References#^author-a\|1]]]` | The link points to a note that does not exist |
+| `[[1](…), [2](…)]` | Live Preview shows the raw source. Escaping the outer brackets fixes it |
+
+**About the test.** Several hover runs found no preview at all, and later runs with a longer wait found all of them. The wait is the likely cause, but it was not isolated.
+
+Screenshots: `t14-hover.png` (Paper, then Graphite) and `t14-{paper,graphite}-references.png` (Reading View, then Live Preview).
