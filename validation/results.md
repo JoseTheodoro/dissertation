@@ -555,3 +555,10 @@ Screenshots: `t14-hover.png` (Paper, then Graphite) and `t14-{paper,graphite}-re
 | Windows, Linux, mobile | NOT RUN | Not available |
 
 On the same day, the co-author lines were removed from all commit messages, so commit hashes changed and tag `1.0.0` moved to `ff324bb`. The files in every commit are the same.
+
+### Public images
+
+Captured on 2026-12-12 from release 1.1.0, in the same setup, in Reading View. The text comes from three demo notes that exist only in the disposable vault.
+
+- `screenshots/*.png`: 1200×800, reduced from captures at twice the size. The status bar is cropped out.
+- `screenshot.png`: 512×288, the size Obsidian recommends. It joins two captures of the same note, Paper on the left and Graphite on the right.

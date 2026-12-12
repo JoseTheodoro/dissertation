@@ -1,12 +1,25 @@
 # Dissertation
 
-![Sample chapter in Paper mode](validation/screenshots/t04-paper-introduction.png)
+![A chapter with a large numeral, a definition, a numbered equation, a theorem and its proof, in Paper mode](screenshots/chapter-paper.png)
 
 A quiet, monochrome Obsidian theme for writing dissertations and papers in Computer Science and Math. It styles chapters, theorems, proofs, equations, algorithms and captions, in a light mode (Paper) and a dark one (Graphite).
 
 It is only CSS: no plugins, no build and nothing loaded from the internet. Your notes stay plain Markdown.
 
 Current release: [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0), tested in a single environment (see [Compatibility](#compatibility)).
+
+## Screenshots
+
+| Paper | Graphite |
+|---|---|
+| ![Chapter in Paper mode](screenshots/chapter-paper.png) | ![Chapter in Graphite mode](screenshots/chapter-graphite.png) |
+| ![Paper with title, authors and abstract, in Paper mode](screenshots/article-paper.png) | ![The same paper in Graphite mode](screenshots/article-graphite.png) |
+
+Hover over a reference to see the theorem without leaving the sentence:
+
+![A theorem shown in a preview next to its link](screenshots/reference-preview.png)
+
+The fonts in these images are Source Sans 3 and Inter. See [Fonts](#fonts).
 
 ## Installation
 

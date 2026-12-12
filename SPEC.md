@@ -49,6 +49,7 @@ LICENSE                 # only after owner confirms license; not a local-use blo
 manifest.json
 theme.css
 screenshot.png         # actual verified app capture, not a mockup
+screenshots/           # actual captures for the README and the theme listing
 example-vault/
   00 - Front Matter/
   01 - Chapters/
