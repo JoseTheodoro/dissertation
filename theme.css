@@ -100,7 +100,7 @@ textarea {
 
 /* Obsidian resets :focus outlines and restores none for links or scrollable blocks. */
 a:focus-visible,
-.markdown-rendered :is(pre, mjx-container, .el-table, .callout-content):focus-visible {
+.markdown-rendered :is(pre, .math-block, mjx-container, .el-table, .callout-content):focus-visible {
   outline: 2px solid var(--diss-focus-ring);
   outline-offset: 2px;
 }
@@ -384,4 +384,18 @@ body {
 .markdown-preview-view .math-block > mjx-container {
   overflow: auto hidden;
   padding-block: 0.25em;
+}
+
+/* MathJax gives a numbered equation an inline minimum width, so it cannot
+   scroll by itself. Its parent does. */
+.markdown-preview-view .math-block:has(> mjx-container[width="full"]) {
+  display: block;
+  margin-block: 0.7em;
+  overflow: auto hidden;
+
+  > mjx-container {
+    margin-block: 0;
+    padding-inline: 0;
+    overflow: clip;
+  }
 }

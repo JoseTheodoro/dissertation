@@ -71,6 +71,12 @@ In Reading View, with **Font size** at 17.
 2. Add a caption below the wide table. It does not touch the scrollbar. Undo.
 3. `Paper` and `References`: the space below the title looks like the space below a chapter title.
 
+## T11
+
+1. `Scientific Stress Test`, 99.4, Reading View, in a narrow pane: only the long equation scrolls, not the note. Scroll it to the end and see (99.2).
+2. Press Tab through 99.4. The focus ring appears on the long equations and skips (99.1).
+3. In Live Preview, click the long numbered equation, edit it and undo.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.

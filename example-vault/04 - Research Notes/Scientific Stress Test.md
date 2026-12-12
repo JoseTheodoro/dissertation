@@ -93,6 +93,16 @@ $$
 
 The sentence after a long equation should keep the normal column.
 
+Equation numbers are typed with `\tag`. The first fits the column and the second does not.
+
+$$
+(g\circ f)(a)=g(f(a)) \tag{99.1}
+$$
+
+$$
+G(x) = b_0 + b_1 x + b_2 x^2 + b_3 x^3 + b_4 x^4 + b_5 x^5 + b_6 x^6 + b_7 x^7 + b_8 x^8 + b_9 x^9 + b_{10} x^{10} + b_{11} x^{11} + b_{12} x^{12} \tag{99.2}
+$$
+
 ## 99.5 Code
 
 ```python
