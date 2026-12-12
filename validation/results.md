@@ -358,3 +358,39 @@ Date: 2026-12-07. Obsidian 1.15.1. Evidence: one capture from the owner, who rep
 | Long note in Graphite; accents, dead keys and undo | NOT CONFIRMED | Not visible in the capture |
 | `\not\models` | Host defect | The slash is misplaced in Dissertation and in Default, reproduced in an isolated vault. `\nvDash` is correct |
 | Writing sessions | 0 of 5 logged | |
+
+## T09: spacing that shows what belongs together
+
+- Date: 2026-12-07
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `Caption Test` note. Isolated instance, offline
+- Change: two rules in `theme.css`, Reading View only
+
+Gaps in pixels, from box edges:
+
+| Caption below | Above, before | Above, now | Below, before | Below, now |
+|---|---|---|---|---|
+| Table 99.1 (stress note) | 27.5 | 17 | 27.5 | 47.6 |
+| Figure 99.1 (stress note) | 13.9 | 13.6 | 13.9 | 34 |
+| Mermaid diagram | 13.9 | 3.4, plus the diagram's own padding | 13.9 | 34 |
+| Code block | 15 | 15 | 13.9 | 34 |
+| Wide table, from its last rule | 42.5 | 32 | 13.9 | 34 |
+| Wide table, from its scroll area | 13.9 | 3.4 | 13.9 | 34 |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC16 captions | PASS | The gap above is at most half the gap below for both captions in the stress note |
+| AC16 wide table | PASS | The caption does not touch the scrollbar. Measured from the last rule, the gap is not half, because the scrollbar takes 15px |
+| AC16 titles | PASS | 28px in `Paper` (was 13.6) and `References` (was 8.5). Chapter, appendix, part, cover, abstract, acknowledgments and ordinary titles did not change |
+| AC16 Live Preview | PASS | All gaps unchanged. Paper captures are identical; Graphite differs by 27 pixels, at most 4 of 255 levels |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS | Accented text, undo, redo and selection in a caption, in Live Preview and Source Mode |
+| K3 width | PASS | No sideways note scroll in panes of 360 and 1396px, at 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below, in both views and modes |
+| K5 isolation | PASS | Ordinary title and embedded chapter unchanged. An embedded paper gets the new title gap, as expected |
+| K6 access | PASS | The wide table shows its focus ring in both modes, and the ring does not cover the caption. No color changed |
+| K7 fallback | PASS | Every caption and number shown in Default; no `!important`, `@import` or `url()` |
+
+The first try (no margin above, 28px below) was replaced: the caption touched the scroll area of a wide table, and the code block missed the limit by 1px.
+
+Screenshots, assembled from real captures with the old version on the left: `t09-{paper,graphite}-reading-before-after.png` and `t09-{paper,graphite}-live-preview-before-after.png`. Also `t09-{paper,graphite}-titles.png` (each note in Reading View, then Live Preview) and `t09-focus.png`.

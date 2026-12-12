@@ -215,6 +215,8 @@ HOME="$T/home" /Applications/Obsidian.app/Contents/MacOS/Obsidian \
 | An old view can still be in the DOM after a file opens | Wait until the active view shows the right file |
 | Sections below the fold are missing from the DOM | Use a very tall viewport |
 | At 404px wide, an open sidebar causes false overflow | Collapse both sidebars first |
+| The isolated app can freeze waiting for the macOS Keychain (seen on 2026-12-07) | Add `--use-mock-keychain` |
+| Setting `--font-text-size` by hand leaves `rem` at 16px | Set `baseFontSize` and call `app.updateFontSize()` |
 | Captures carry a color profile | Never read token colors from pixels |
 | `getComputedStyle` reports the requested font weight | Compare text width, or check the rendered font |
 

@@ -10,7 +10,7 @@ As a researcher, I open Appendix A or Part I with the same large numeral as a ch
 
 - The numeral rules (`theme.css`, lines 173–205) apply only inside `.dissertation-chapter`.
 - `Appendix A` therefore uses two classes. `Part I` types its number in the title.
-- Part titles have 4rem of padding above them (lines 230–238). With a numeral on top, that padding would separate the two.
+- Part titles have 4rem of padding above them (lines 234–242). With a numeral on top, that padding would separate the two.
 
 ## Scope
 

@@ -81,7 +81,7 @@ The grid was kept because native cell editing, row and column dragging, and undo
 | Figures and captions align left | AS-IS |
 | Authored colors are preserved | AS-IS |
 
-**SCI-H5 (TO-BE, approved 2026-12-06 as D4, T09):** a caption should sit closer to its own object. In the [stress test](../validation/screenshots/t03-graphite-reading-2.png), the table caption is as far from its table as from the next one. *Test:* halve the space above captions and check that ownership is clear at a glance. Judge it on the table: `pipeline.svg` has about 47px of its own white space above and below the drawing.
+**SCI-H5 (AS-IS when reading, since T09):** a caption sits closer to its own object than to what follows. At 17px, the gap is 17px below a table and 14px below a figure, with at least 34px after the caption. A wide table also has its scrollbar in between. In Live Preview both gaps are still equal, because blank source lines set them. See the [comparison](../validation/screenshots/t09-paper-reading-before-after.png).
 
 **SCI-H6 (HYPOTHESIS):** figures with a white background are too bright in Graphite. Any fix must leave authored colors intact. *Test:* compare the original, a softer frame and an author-supplied dark version.
 
