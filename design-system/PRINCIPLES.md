@@ -82,7 +82,7 @@ The owner authorized T04 on 2026-12-06, after the T02 closing run.
 
 ## Owner decisions for v1.1
 
-[SPEC §10.4](../SPEC.md#104-owner-decisions) holds the questions and records the answers. D3, D4 and D5 were approved on 2026-12-06. D1 and D2 wait for T05. D6 and D7 were approved on 2026-12-12. D8 and D9 are pending.
+[SPEC §10.4](../SPEC.md#104-owner-decisions) holds the questions and records the answers. D3, D4 and D5 were approved on 2026-12-06. D1 and D2 wait for T05. D6 to D9 were approved on 2026-12-12.
 
 | Decision | Hypothesis | Task |
 |---|---|---|

@@ -69,6 +69,8 @@ Each kind has a sample note in `example-vault/`. The appendix sample also uses t
 > $\square$
 ```
 
+End a proof with `$\square$` after the last word, or with `\tag*{$\square$}` if it ends in a display equation.
+
 Label pattern: **Type Number — Name**. The number and the name are optional.
 
 Identifiers: `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture`, `proof`, `hypothesis`, `research-question`, `limitation`, `contribution`, `example`, `remark`, `algorithm`, `caption`.

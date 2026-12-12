@@ -68,6 +68,7 @@ The theme uses the values below. `rem` means the manuscript text size, 17px by d
 | Below paper and bibliography titles | 1.65rem | 28px |
 | Above and below a caption, added to the gap its object leaves | 0.2rem and 2rem | 3.4 and 34px |
 | Title to its rule | 0.35 of the title size | 12.6px |
+| Block label to its text | 0.25rem | 4.3px |
 | Side rule to block text | 1rem | 17px |
 | Inside surface blocks | 0.75rem by 1rem | 12.8 by 17px |
 | Page side padding | 2.6% of the pane, from 16 to 48px | |

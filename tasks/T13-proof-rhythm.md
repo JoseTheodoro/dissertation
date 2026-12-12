@@ -1,6 +1,6 @@
 # T13: Theorem and proof rhythm
 
-**Status:** draft, waiting for D8 and D9. **Requirement:** R20. **Estimate:** 1–3h. **PR title:** `feat: tighten formal blocks and align the proof mark`.
+**Depends on:** D8 and D9, approved 2026-12-12. **Requirement:** R20. **Estimate:** 1–3h. **PR title:** `feat: tighten formal blocks and align the proof mark`.
 
 ## User story
 
@@ -18,10 +18,6 @@ As a mathematician, I see each label with its statement, and I find where a proo
 - **D9:** when `$\square$` is the last element of a proof, align it right. The author still types it, and nothing is generated.
 - Add proofs to the stress note that end in text, in a line of its own and in an equation.
 - Update SPEC §5.1 and `SCI-H3`.
-
-In a prototype on 2026-12-12, each block got 9px shorter and the mark lined up right, in panes of 360 and about 1350px. A proof ending in another formula was not affected.
-
-Not tried: a proof that ends in display math. `\tag*{$\square$}` may already solve it without CSS.
 
 ## Acceptance (AC20)
 

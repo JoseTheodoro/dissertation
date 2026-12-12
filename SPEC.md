@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R19 are approved, R13 and R14 wait for T05, and R20 and R21 are drafts for papers.  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R20 are approved, R13 and R14 wait for T05, and R21 is a draft.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -171,7 +171,7 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 | Identifiers | Visual grammar |
 |---|---|
 | `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture` | Semibold label, restrained thin rule or subtle left border; body normal or authored italics |
-| `proof` | Plain editorial text, bold label; author writes end-of-proof symbol |
+| `proof` | Plain editorial text, bold label; author writes end-of-proof symbol. A typed `$\square$` that ends the proof aligns right |
 | `hypothesis`, `research-question`, `limitation`, `contribution` | Neutral typographic label with modest emphasis |
 | `example`, `remark`, `algorithm` | Subtle surface or divider, consistent rhythm |
 | `caption` | Small, muted, unboxed authored caption; scoped to exact identifier |
@@ -189,6 +189,8 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 >
 > $\square$
 ```
+
+In every block above except `caption` and `chapter-number`, the label sits closer to its text (0.25rem) than one paragraph to the next.
 
 Use native inline math `$...$`, display math `$$...$$`, and Mermaid when already supported by the app. Preserve native accessibility/interaction and avoid styling MathJax glyphs or diagram internals globally. Display math centered by default if supported; long expressions remain readable using native overflow or locally scrollable wrapper. Do not claim validation of mathematical correctness.
 
@@ -310,8 +312,8 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | D5 | May the chapter title shrink in narrow panes, as the numeral does? | Yes, if it can be done without disturbing the editor | Any time | **Yes**, on that condition, 2026-12-06 |
 | D6 | In paper notes, may `authors` become a new block and the built-in `abstract` lose its box and icon? | Yes, in paper notes only | Any time | **Yes**, 2026-12-12 |
 | D7 | In paper notes, may H2 and H3 be smaller (about 1.25 and 1.08)? | Yes | Any time | **Yes**, 2026-12-12 |
-| D8 | May labels sit closer to their text in scientific blocks? | Yes | Any time | Pending |
-| D9 | May a typed `$\square$` at the end of a proof align right, using an internal MathJax attribute? | Yes. If the attribute changes, the mark returns to today's position | Any time | Pending |
+| D8 | May labels sit closer to their text in scientific blocks? | Yes | Any time | **Yes**, 2026-12-12 |
+| D9 | May a typed `$\square$` at the end of a proof align right, using an internal MathJax attribute? | Yes. If the attribute changes, the mark returns to today's position | Any time | **Yes**, 2026-12-12 |
 
 A "no" closes the task without code. That is a valid result.
 

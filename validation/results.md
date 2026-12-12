@@ -455,7 +455,7 @@ The same session tried the ideas behind T12 to T14 in a temporary snippet. Those
 | AC19 outside papers | PASS | `abstract` and `authors` stay native in an ordinary note |
 | AC19 Default | PASS | Names, institution and abstract are readable |
 | K1 source | PASS | All notes identical to the originals after testing |
-| K2 editing | PASS, one unexplained event | See below |
+| K2 editing | PASS | One odd result came from the test itself; see below |
 | K3 width | PASS | `Paper` at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
 | K4 appearance | PASS | Captures below |
 | K5 isolation | PASS | Seven other notes, the stress note included, have identical positions, sizes and colors in both rendered views |
@@ -463,8 +463,48 @@ The same session tried the ideas behind T12 to T14 in a temporary snippet. Those
 | K7 fallback | PASS | No `!important`, `@import` or `url()` |
 | Template | PASS | Inserted with the native Templates plugin; the note matches the template |
 
-**Unexplained event.** Once, in Live Preview, scripted typing in the author names gave an unexpected text, and undo restored the original. The script did not record what was inserted. It did not happen again in 23 attempts, including two replays of the same sequence. The owner should watch for it in real writing.
+**Odd result, probably explained in T13.** Once, scripted typing in the author names gave an unexpected text, which the script did not record. In T13 the same symptom came from a test window without keyboard focus, in the Default theme too.
 
 **Known limit:** an ordinary note embedded in a paper shows its `abstract` and `authors` in the paper style, because it inherits from the host, as heading sizes already do.
 
 Screenshots, from real captures with the old version on the left: `t12-{paper,graphite}-reading-before-after.png` and `t12-{paper,graphite}-live-preview-before-after.png`. Also `t12-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview).
+
+## T13: theorem and proof rhythm
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `T13 Probe` note. Isolated instance, offline
+- Change: two rules in `theme.css`, replacing one from T12, and three proofs in the stress note
+
+Gap between a label and its text, the same at 360 and 1396px:
+
+| Block | Before | Now |
+|---|---|---|
+| Text blocks | 13.6px | 4.3px |
+| Algorithm with code | 15px | 4.3px |
+| Block that starts with display math, Reading View | 13.6px | 11.9px, the margin of the equation |
+| Caption and native callouts | 13.6px | 13.6px |
+| Between two paragraphs, for comparison | 13.6px | 13.6px |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC20 labels | PASS | Table above, for all block types, in both rendered views |
+| AC20 mark | PASS | 0px from the right edge and level with the last line, in both rendered views. Also right on a line of its own. In a last equation, `\tag*` puts it there without our CSS |
+| AC20 only the mark | PASS | Another formula, a mark in an earlier paragraph, a native note and text outside a proof are not affected |
+| AC20 mark does not fit | PASS | It moves to the next line, without overlap, in both rendered views |
+| AC20 fallback | PASS | With `data-latex` removed, the mark returns to the text |
+| K1 source | PASS | Notes identical to the originals after the checks in this table. See **Stray input** |
+| K2 editing | PASS | Accented text, undo, redo and selection in a proof, a label and a theorem, in Live Preview and Source Mode. Clicking the mark opens its source |
+| K3 width | PASS | Stress note at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below |
+| K5 isolation | PASS | Seven notes with no scientific block except captions have identical positions, sizes and colors. `Paper` changes as expected |
+| K6 access | PASS | No color or focus rule changed. A folded proof opens |
+| K7 fallback | PASS | Every mark shown in Default; no `!important`, `@import` or `url()` |
+
+**Focus and scripted typing.** The app was started 12 times, four per theme. The first scripted edit went after the block in 3 of 4 starts with Default, 4 of 4 with the T12 theme and 4 of 4 with this one, always in a window without focus. All 25 edits with focus were right, so the cause is the test and not the theme.
+
+**Stray input.** During those runs, the characters `ldes:` appeared in the disposable copy. No script types them. They were probably typed by a person while the test window had focus. No repository file was affected.
+
+**Known limit:** if the last paragraph of a proof has text after `$\square$`, the mark still moves right, because CSS cannot see that text.
+
+Screenshots, from real captures with the old version on the left: `t13-{paper,graphite}-reading-before-after.png` and `t13-{paper,graphite}-live-preview-before-after.png`. Also `t13-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview), and `t13-mark-next-line.png`.

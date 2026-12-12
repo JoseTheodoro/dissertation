@@ -24,13 +24,13 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 | Paper opening | authors, abstract | In papers only: centered names, muted affiliation, slightly indented abstract |
 
 - Body text is upright. Italics are the author's choice.
-- Labels sit on their own line above the text.
+- Labels sit on their own line above the text, closer to it than one paragraph to the next.
 - Blocks can be collapsed. A collapsed block keeps its label and its control.
 - General notes and warnings keep their own color and icon.
 
 **SCI-H2 (HYPOTHESIS):** readers can tell formal and research statements apart by the side rule. The light rule has a contrast of only 1.36 in Paper and 1.50 in Graphite. *Test:* hide the labels and ask three readers to sort the blocks.
 
-**SCI-H3 (HYPOTHESIS):** the end-of-proof mark should sit at the right end of the last line. Today it takes a line of its own, on the left, because it is typed as a paragraph. An app could align a typed mark without ever generating one. *Test:* mock up both with a proof that ends in text and one that ends in an equation. [T13](../tasks/T13-proof-rhythm.md) proposes this for the theme and waits for D9.
+**SCI-H3 (AS-IS, since T13):** the end-of-proof mark sits at the right end of the last line. The author types `$\square$` after the last word, or `\tag*{$\square$}` in a last equation. On a line of its own it also goes right, but takes an extra line. See the [comparison](../validation/screenshots/t13-paper-reading-before-after.png).
 
 ## Mathematics
 

@@ -292,6 +292,15 @@ body {
   > .callout-content > :last-child {
     margin-block-end: 0;
   }
+
+  &:not([data-callout="caption"]) > .callout-content > :first-child {
+    margin-block-start: 0.25rem;
+  }
+}
+
+/* The author types the mark. If MathJax drops data-latex, it stays inline. */
+.callout[data-callout="proof"] > .callout-content > p:last-child > .math-inline:last-child:has(> mjx-container > mjx-math[data-latex="\\square"]) {
+  float: inline-end;
 }
 
 /* Obsidian widens the gap above a heading after every block except callouts. */
@@ -341,10 +350,6 @@ body {
 }
 
 /* Paper opening: elsewhere, abstract stays a native callout. */
-
-.dissertation-paper .callout:is([data-callout="authors"], [data-callout="abstract"]) > .callout-content > :first-child {
-  margin-block-start: 0.25rem;
-}
 
 .dissertation-paper .callout[data-callout="authors"] {
   --callout-title-weight: 400;

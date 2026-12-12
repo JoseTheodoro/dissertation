@@ -84,6 +84,12 @@ In Reading View, with **Font size** at 17.
 3. In Live Preview, type with accents in the author names and in the abstract. Undo.
 4. In a note without `dissertation-paper`, `> [!abstract]` keeps its color and icon.
 
+## T13
+
+1. `Scientific Stress Test`, 99.1 and 99.2, in both views: each label is clearly closer to its own text than to anything else.
+2. The four proofs: the mark is at the right edge in the first three. The formula in **Proof sketch** stays in the text.
+3. In Live Preview, click a mark. The source of the proof opens. Edit, then undo.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.

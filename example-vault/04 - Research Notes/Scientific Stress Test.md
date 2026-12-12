@@ -27,6 +27,19 @@ Every value, name and claim in this note is synthetic. It exists to test the lay
 >
 > $\square$
 
+> [!proof] Proof (mark after the last word)
+> The mark sits at the end of the last line, whether the proof is one line long or, like this one, wraps onto a second line. $\square$
+
+> [!proof] Proof (mark in the last equation)
+> The equation carries the mark in place of a number.
+>
+> $$
+> (g\circ f)(a)=g(f(a)) \tag*{$\square$}
+> $$
+
+> [!proof] Proof sketch
+> A formula that is not a mark stays in the text: $a \in A$
+
 > [!lemma] Lemma 99.1
 > A lemma supports a later result.
 
