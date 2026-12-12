@@ -1,44 +1,46 @@
 # Dissertation
 
-![Capítulo de exemplo no modo Paper](validation/screenshots/t04-paper-introduction.png)
+![Sample chapter in Paper mode](validation/screenshots/t04-paper-introduction.png)
 
-Tema monocromático para escrever textos longos no Obsidian. Só CSS: sem plugins, build ou recursos remotos. Tem dois modos, Paper (claro) e Graphite (escuro).
+A quiet, monochrome Obsidian theme for writing dissertations and papers in Computer Science and Math. It styles chapters, theorems, proofs, equations, algorithms and captions, in a light mode (Paper) and a dark one (Graphite).
 
-Estado: [versão 1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0), testada em um único ambiente (veja [Compatibilidade](#compatibilidade)).
+It is only CSS: no plugins, no build and nothing loaded from the internet. Your notes stay plain Markdown.
 
-## Instalação
+Current release: [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0), tested in a single environment (see [Compatibility](#compatibility)).
 
-1. Na pasta do vault, crie `.obsidian/themes/Dissertation/`.
-2. Copie `manifest.json` e `theme.css` para essa pasta.
-3. Em **Settings → Appearance → Themes**, selecione **Dissertation**. Se ele não aparecer, reinicie o Obsidian.
+## Installation
 
-Para atualizar, copie os dois arquivos de novo.
+1. In your vault folder, create `.obsidian/themes/Dissertation/`.
+2. Copy `manifest.json` and `theme.css` into it.
+3. In **Settings → Appearance → Themes**, select **Dissertation**. If it is not listed, restart Obsidian.
 
-### Começar com o vault inicial
+To update, copy both files again.
 
-O vault é opcional. Ele traz página de título, resumo, sumário, sete capítulos, apêndice, referências e quatro modelos.
+### Start from the sample vault
 
-1. Copie `example-vault/` para outro lugar e abra a cópia como vault.
-2. Instale o tema nela, como acima.
-3. Abra a nota `README`, que explica como criar um capítulo.
+The sample vault is optional. It has a title page, abstract, contents, seven chapters, an appendix, references and four templates.
 
-Se já tem um vault, copie só a pasta `Templates`.
+1. Copy `example-vault/` somewhere else and open the copy as a vault.
+2. Install the theme in it, as above.
+3. Open the `README` note, which explains how to create a chapter.
 
-### Desinstalar
+If you already have a vault, copy only the `Templates` folder.
 
-Volte ao tema Default e apague a pasta `Dissertation`. As notas não mudam.
+### Uninstall
 
-## Ajustes recomendados
+Switch back to the Default theme and delete the `Dissertation` folder. Your notes do not change.
 
-- **Font size: 17.** O Obsidian controla esse valor e guarda o ajuste em cada dispositivo, então o tema não o define.
-- **Show inline title: desligado**, se o nome do arquivo repetir o título da nota.
-- **Editor → Properties in document: Hidden**, se não quiser ver `cssclasses` no topo dos capítulos.
+## Recommended settings
 
-Um acento escolhido em **Accent color** substitui o cinza do tema.
+- **Font size: 17.** Obsidian controls this value and stores it on each device, so the theme does not set it.
+- **Show inline title: off**, if the file name repeats the title of the note.
+- **Editor → Properties in document: Hidden**, if you do not want to see `cssclasses` at the top of each chapter.
 
-## Escrever um capítulo
+A color chosen in **Accent color** replaces the gray of the theme.
 
-Comece a nota assim:
+## Write a chapter
+
+Start the note like this:
 
 ```markdown
 ---
@@ -53,97 +55,95 @@ cssclasses:
 ## 2.1 Formal Systems
 ```
 
-O numeral é texto seu: aceita `1`, `100`, `IV` ou `A`, e nada é numerado automaticamente. Para editá-lo no Live Preview, clique nele. Sem numeral, apague a linha inteira do callout; se só o número faltar, o Obsidian mostra "Chapter number".
+You type the numeral yourself. It can be `1`, `100`, `IV` or `A`, and nothing is numbered automatically. To edit it in Live Preview, click on it. If you do not want a numeral, delete the whole callout line; with only the number missing, Obsidian shows "Chapter number".
 
-### Classes de nota
+### Note classes
 
-| Classe | Efeito |
+| Class | Effect |
 |---|---|
-| `dissertation-chapter` | Numeral grande à direita e título com uma linha abaixo |
-| `dissertation-appendix` | Título como o de capítulo. Para usar também o numeral, inclua `dissertation-chapter` |
-| `dissertation-part` | Título maior e mais espaçado |
-| `dissertation-cover` | Página de título centralizada |
-| `dissertation-abstract` | Título discreto |
-| `dissertation-acknowledgments` | Prosa normal |
-| `dissertation-dedication` | Texto centralizado |
-| `dissertation-bibliography` | Entradas compactas, com recuo na segunda linha em Reading View |
-| `dissertation-paper` | Artigo: título centralizado, autores, resumo e seções menores |
-| `dissertation-wide` | Usa a largura toda do painel. Combina com as outras |
+| `dissertation-chapter` | Large numeral on the right, and a title with a line below |
+| `dissertation-appendix` | Title styled like a chapter. To show a numeral too, add `dissertation-chapter` |
+| `dissertation-part` | Larger title with more space |
+| `dissertation-cover` | Centered title page |
+| `dissertation-abstract` | Smaller title |
+| `dissertation-acknowledgments` | Normal prose |
+| `dissertation-dedication` | Centered text |
+| `dissertation-bibliography` | Compact entries, with a hanging indent in Reading View |
+| `dissertation-paper` | Article: centered title, authors, abstract and smaller section headings |
+| `dissertation-wide` | Uses the full width of the pane. Can be combined with the others |
 
-Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `example-vault/`.
+Notes without these classes look like ordinary notes. `example-vault/` has an example of each class.
 
-### Blocos científicos
+### Scientific blocks
 
 ```markdown
 > [!theorem] Theorem 2.1 — Composition
 > The composition of two total functions is total.
 
 > [!proof] Proof
-> For each $a \in A$, both $f(a)$ and $g(f(a))$ are defined.
->
-> $\square$
+> For each $a \in A$, both $f(a)$ and $g(f(a))$ are defined. $\square$
 ```
 
-| Identificadores | Aparência |
+| Identifiers | Appearance |
 |---|---|
-| `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture` | Linha lateral clara |
-| `hypothesis`, `research-question`, `limitation`, `contribution` | Linha lateral mais escura |
-| `proof` | Texto simples com rótulo em negrito |
-| `example`, `remark`, `algorithm` | Fundo suave |
-| `caption` | Legenda pequena, escrita logo abaixo da tabela ou figura |
-| `authors`, `abstract` | Só em artigos: autores centralizados, com a instituição no corpo do bloco, e resumo com recuo |
+| `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture` | Light line on the side |
+| `hypothesis`, `research-question`, `limitation`, `contribution` | Darker line on the side |
+| `proof` | Plain text with a bold label |
+| `example`, `remark`, `algorithm` | Soft background |
+| `caption` | Small caption, written right below the table or figure |
+| `authors`, `abstract` | Only in papers: centered authors, with the institution in the body of the block, and an indented abstract |
 
-Para fechar uma prova, digite `$\square$` depois da última palavra, e o tema o alinha à direita. Se ela termina numa equação em bloco, use `\tag*{$\square$}` dentro da equação.
+To close a proof, type `$\square$` after the last word, and the theme moves it to the right edge. If the proof ends with a display equation, use `\tag*{$\square$}` inside the equation.
 
-Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
+You type the title and number of each block. Other Obsidian callouts keep their color and icon.
 
-Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Frações largas, raízes e parênteses grandes (`\left( … \right)`) não quebram e podem fazer a nota rolar para o lado, então use `$$` nesses casos.
+Display equations (`$$`) and wide tables scroll inside their own space. Long inline formulas (`$`) wrap at operators. Wide fractions, roots and large parentheses (`\left( … \right)`) do not wrap and can make the note scroll sideways, so use `$$` for them.
 
-Para satisfação lógica, prefira `\vDash` e `\nvDash`. No Obsidian 1.15.1, `\models` sai pequeno e `\not\models` desloca o traço da negação, em qualquer tema.
+For logical satisfaction, prefer `\vDash` and `\nvDash`. In Obsidian 1.15.1, `\models` looks too small and `\not\models` misplaces the negation stroke, in any theme.
 
-`04 - Research Notes/Scientific Stress Test.md`, no vault de exemplo, mostra tudo isso junto.
+In the sample vault, `04 - Research Notes/Scientific Stress Test.md` shows all of this together.
 
-### Citar e referenciar
+### Cite and refer
 
-Dê um identificador ao que quer citar e crie um link para ele. Ao passar o mouse, o Obsidian mostra o teorema, a equação ou a fonte sem sair da frase. No Live Preview, segure `Cmd` (`Ctrl` no Windows e no Linux). Isso é nativo e depende do plugin **Page preview** ligado.
+Give the target an identifier and link to it. On hover, Obsidian shows the theorem, equation or source without leaving the sentence. In Live Preview, hold `Cmd` (`Ctrl` on Windows and Linux). This is an Obsidian feature and needs the **Page preview** core plugin on.
 
-| Para | No alvo | No texto |
+| For | On the target | In the text |
 |---|---|---|
-| Teorema, algoritmo ou tabela | `^thm-1` em linha própria depois do bloco, com uma linha vazia antes e outra depois | `[Theorem 1](#^thm-1)` |
-| Equação | `\tag{1}` dentro dela e `^eq-1` depois, da mesma forma | `[(1)](#^eq-1)` |
-| Figura | `^fig-1` no fim da linha da imagem | `[Figure 1](#^fig-1)` |
-| Fonte, por autor | `^author-a` no fim da entrada em `References` | `([Author A, Year](References.md#^author-a))` |
-| Fonte, por número | O mesmo | `\[[1](References.md#^author-a), [2](References.md#^author-b)\]` |
+| Theorem, algorithm or table | `^thm-1` on its own line after the block, with an empty line before and after | `[Theorem 1](#^thm-1)` |
+| Equation | `\tag{1}` inside it, and `^eq-1` after it in the same way | `[(1)](#^eq-1)` |
+| Figure | `^fig-1` at the end of the image line | `[Figure 1](#^fig-1)` |
+| Source, by author | `^author-a` at the end of the entry in `References` | `([Author A, Year](References.md#^author-a))` |
+| Source, by number | The same | `\[[1](References.md#^author-a), [2](References.md#^author-b)\]` |
 
-- Ajuste o caminho até `References.md` conforme a pasta da nota.
-- Nas citações por número, mantenha as barras antes dos colchetes externos. Sem elas, o link quebra no Live Preview.
-- Os identificadores aparecem no Live Preview e somem no Reading View.
-- Os números são texto seu. Se renumerar um teorema, corrija também os links.
+- Adjust the path to `References.md` to match the folder of your note.
+- In numeric citations, keep the backslashes before the outer brackets. Without them, the link breaks in Live Preview.
+- Identifiers are visible in Live Preview and hidden in Reading View.
+- The numbers are your own text. If you renumber a theorem, correct its links too.
 
-Para algoritmos com matemática, use uma lista numerada dentro de `algorithm`, porque blocos de código não mostram fórmulas. A numeração recomeça em cada nível.
+For algorithms with math, use a numbered list inside `algorithm`, because code blocks do not show formulas. Numbering restarts at each level.
 
-`04 - Research Notes/Layout Fixtures/Paper.md` tem exemplos prontos para copiar.
+`04 - Research Notes/Layout Fixtures/Paper.md` has examples ready to copy.
 
-### Escrever com foco
+### Focus on writing
 
-1. Deixe **Settings → Editor → Readable line length** ligado.
-2. Recolha as barras laterais com os botões nos cantos superiores da janela, ou pelos comandos **Toggle left sidebar** e **Toggle right sidebar**.
-3. Se quiser, desligue **Settings → Appearance → Show ribbon** e use a tela cheia do sistema.
+1. Keep **Settings → Editor → Readable line length** on.
+2. Collapse the sidebars with the buttons in the top corners of the window, or with the commands **Toggle left sidebar** and **Toggle right sidebar**.
+3. If you like, turn off **Settings → Appearance → Show ribbon** and use your system's full screen.
 
-## Fontes
+## Fonts
 
-O tema funciona sem instalar nada. Para o visual pretendido, instale as fontes no sistema e reinicie o Obsidian. A Source Sans 3 é a que mais importa:
+The theme works without installing anything. For the intended look, install these fonts on your system and restart Obsidian. Source Sans 3 matters most:
 
-- Texto: [Source Sans 3](https://github.com/adobe-fonts/source-sans/releases)
-- Interface: [Inter](https://rsms.me/inter/), que já vem com o Obsidian 1.15.1
-- Código: [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
+- Text: [Source Sans 3](https://github.com/adobe-fonts/source-sans/releases)
+- Interface: [Inter](https://rsms.me/inter/), already included in Obsidian 1.15.1
+- Code: [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
 
-Para conferir a fonte em uso, abra o DevTools (`Cmd+Option+I` no macOS, `Ctrl+Shift+I` no Windows e no Linux), inspecione um parágrafo e veja **Computed → Rendered Fonts**. Uma fonte escolhida em **Appearance → Text font** tem prioridade sobre a do tema.
+To check which font is in use, open DevTools (`Cmd+Option+I` on macOS, `Ctrl+Shift+I` on Windows and Linux), inspect a paragraph and look at **Computed → Rendered Fonts**. A font chosen in **Appearance → Text font** takes priority over the theme's font.
 
-## Compatibilidade
+## Compatibility
 
-Testado somente no Obsidian 1.15.1 em macOS 27.2.1. Por isso o `minAppVersion` é 1.15.1; versões anteriores não foram testadas. Windows, Linux e celular também não. Os resultados estão em [validation/results.md](validation/results.md).
+Tested only in Obsidian 1.15.1 on macOS 27.2.1. That is why `minAppVersion` is 1.15.1; earlier versions were not tested, and neither were Windows, Linux or mobile. Results are in [validation/results.md](validation/results.md).
 
-## Licença
+## License
 
-[MIT](LICENSE), © 2026 Theodoro. As fontes não estão incluídas e têm licenças próprias.
+[MIT](LICENSE), © 2026 Theodoro. The fonts are not included and have their own licenses.

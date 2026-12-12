@@ -1,37 +1,37 @@
-# Comece aqui
+# Start here
 
-Este vault é um ponto de partida para uma dissertação. Todo o texto é provisório: apague e escreva o seu.
+This vault is a starting point for a dissertation. All the text is a placeholder: delete it and write your own.
 
-1. Abra o [sumário](00%20-%20Front%20Matter/Contents.md).
-2. Preencha a [página de título](00%20-%20Front%20Matter/Title%20Page.md).
-3. Escreva na [introdução](01%20-%20Chapters/01%20Introduction.md).
+1. Open the [contents](00%20-%20Front%20Matter/Contents.md).
+2. Fill in the [title page](00%20-%20Front%20Matter/Title%20Page.md).
+3. Write in the [introduction](01%20-%20Chapters/01%20Introduction.md).
 
-## Pastas
+## Folders
 
-| Pasta | Conteúdo |
+| Folder | What it holds |
 |---|---|
-| `00 - Front Matter` | Título, resumo, agradecimentos, dedicatória e sumário |
-| `01 - Chapters` | Um arquivo por capítulo |
-| `02 - Appendices` | Apêndices |
-| `03 - Bibliography` | Referências, digitadas por você |
-| `04 - Research Notes` | Notas livres e notas de teste do tema |
-| `05 - Assets` | Figuras |
-| `Templates` | Modelos de capítulo, artigo, nota de pesquisa e leitura |
+| `00 - Front Matter` | Title page, abstract, acknowledgments, dedication and contents |
+| `01 - Chapters` | One file per chapter |
+| `02 - Appendices` | Appendices |
+| `03 - Bibliography` | References, typed by you |
+| `04 - Research Notes` | Free notes, and notes that test the theme |
+| `05 - Assets` | Figures |
+| `Templates` | Templates for a chapter, a paper, a research note and a literature review |
 
-Os nomes das pastas são só uma sugestão. O tema não depende deles.
+The folder names are only a suggestion. The theme does not depend on them.
 
-## Criar um capítulo
+## Create a chapter
 
-**Com o plugin nativo Templates:**
+**With the Templates core plugin:**
 
-1. Ative **Templates** em **Settings → Core plugins**.
-2. Nas opções dele, escolha a pasta `Templates`.
-3. Crie uma nota em `01 - Chapters` e execute o comando **Templates: Insert template**.
+1. Turn on **Templates** in **Settings → Core plugins**.
+2. In its options, choose the `Templates` folder.
+3. Create a note in `01 - Chapters` and run the command **Templates: Insert template**.
 
-**Sem o plugin:** duplique `Templates/Chapter.md` e mova a cópia para `01 - Chapters`.
+**Without the plugin:** duplicate `Templates/Chapter.md` and move the copy to `01 - Chapters`.
 
-Depois troque o `00` pelo número do capítulo, ajuste os números das seções e inclua a nota no sumário. Nada é numerado automaticamente.
+Then replace `00` with the chapter number, adjust the section numbers and add the note to the contents. Nothing is numbered automatically.
 
-## O que pode apagar
+## What you can delete
 
-`Scientific Stress Test`, `Ordinary Note` e a pasta `Layout Fixtures` só servem para testar o tema.
+`Scientific Stress Test`, `Ordinary Note` and the `Layout Fixtures` folder are only there to test the theme.
