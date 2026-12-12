@@ -82,7 +82,7 @@ The owner authorized T04 on 2026-12-06, after the T02 closing run.
 
 ## Owner decisions for v1.1
 
-[SPEC §10.4](../SPEC.md#104-owner-decisions) holds the questions and records the answers. D3, D4 and D5 were approved on 2026-12-06. D1 and D2 wait for T05.
+[SPEC §10.4](../SPEC.md#104-owner-decisions) holds the questions and records the answers. D3, D4 and D5 were approved on 2026-12-06. D1 and D2 wait for T05. D6 to D9 were proposed on 2026-12-12 and are pending.
 
 | Decision | Hypothesis | Task |
 |---|---|---|
@@ -91,5 +91,9 @@ The owner authorized T04 on 2026-12-06, after the T02 closing run.
 | D3: numerals for appendices and parts | `MAN-H1` | T08 |
 | D4: space around captions and titles | `SCI-H5`, `TYP-H4` | T09 |
 | D5: smaller titles in narrow panes | `TYP-H2` | T10 |
+| D6: authors and abstract in papers | None | T12 |
+| D7: smaller sections in papers | None | T12 |
+| D8: labels closer to their text | None | T13 |
+| D9: proof mark at the right | `SCI-H3` | T13 |
 
 The other hypotheses have no task. They wait for a need that comes from writing.

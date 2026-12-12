@@ -29,7 +29,7 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 
 **SCI-H2 (HYPOTHESIS):** readers can tell formal and research statements apart by the side rule. The light rule has a contrast of only 1.36 in Paper and 1.50 in Graphite. *Test:* hide the labels and ask three readers to sort the blocks.
 
-**SCI-H3 (HYPOTHESIS):** the end-of-proof mark should sit at the right end of the last line. Today it takes a line of its own, on the left, because it is typed as a paragraph. An app could align a typed mark without ever generating one. *Test:* mock up both with a proof that ends in text and one that ends in an equation.
+**SCI-H3 (HYPOTHESIS):** the end-of-proof mark should sit at the right end of the last line. Today it takes a line of its own, on the left, because it is typed as a paragraph. An app could align a typed mark without ever generating one. *Test:* mock up both with a proof that ends in text and one that ends in an equation. [T13](../tasks/T13-proof-rhythm.md) proposes this for the theme and waits for D9.
 
 ## Mathematics
 
@@ -37,10 +37,10 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 |---|---|
 | Inline and display math use the math engine's own font | AS-IS |
 | Display math is centered | AS-IS |
-| Long display math scrolls in its own block | AS-IS |
+| Long display math scrolls in its own block | AS-IS; with an equation number, since T11 |
 | Long inline math wraps at operators | AS-IS (host) |
 | Wide inline math (`\dfrac`, roots, large brackets) scrolls the whole note | AS-IS (host); breaks principle P4 |
-| Equation numbers | Not designed; the fixtures contain none |
+| Equation numbers are typed with `\tag` and sit at the right. In a wide equation, the number shows only after scrolling | AS-IS (host) |
 
 ### UX-001: long equations interrupt reading
 

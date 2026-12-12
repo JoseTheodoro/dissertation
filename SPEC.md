@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15, R16 and R17 are approved, and R13 and R14 wait for T05.  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R18 are approved, R13 and R14 wait for T05, and R19 to R21 are drafts for papers.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -291,6 +291,10 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | R15 | Appendices and parts can open with a numeral of their own | T08 | D3 | §4.1 and §5.1: numeral only in chapter notes |
 | R16 | Spacing shows which object a caption or title belongs to | T09 | D4 | None; §3.3 gives no value for these gaps |
 | R17 | A long chapter title does not outweigh its numeral in a narrow pane | T10 | D5 | §3.2: H1 at `2.12em` |
+| R18 | A wide numbered equation does not make the note scroll sideways | T11 | Nothing | None; fixes a defect against §3.3 |
+| R19 | A paper opens with title, authors and abstract, in a clear hierarchy | T12 | D6, D7 | §4.2 and §5.1: `authors`, and `abstract` in paper notes |
+| R20 | Labels sit with their statements, and a proof visibly ends at the right | T13 | D8, D9 | §5.1: position of the typed mark |
+| R21 | The author can refer to theorems, equations and sources | T14 | Owner approval | None; documentation |
 
 **D1 and D2 are linked.** A narrower prose column makes equations scroll sooner, so line length is decided first.
 
@@ -303,6 +307,10 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | D3 | May `dissertation-appendix` and `dissertation-part` show the large numeral? | Yes. Existing notes with both classes look the same | Any time | **Yes**, 2026-12-06 |
 | D4 | May captions sit closer to their object, and paper and bibliography titles get more space below? | Yes | Any time | **Yes**, 2026-12-06 |
 | D5 | May the chapter title shrink in narrow panes, as the numeral does? | Yes, if it can be done without disturbing the editor | Any time | **Yes**, on that condition, 2026-12-06 |
+| D6 | In paper notes, may `authors` become a new block and the built-in `abstract` lose its box and icon? | Yes, in paper notes only | Any time | Pending |
+| D7 | In paper notes, may H2 and H3 be smaller (about 1.25 and 1.08)? | Yes | Any time | Pending |
+| D8 | May labels sit closer to their text in scientific blocks? | Yes | Any time | Pending |
+| D9 | May a typed `$\square$` at the end of a proof align right, using an internal MathJax attribute? | Yes. If the attribute changes, the mark returns to today's position | Any time | Pending |
 
 A "no" closes the task without code. That is a valid result.
 
@@ -316,8 +324,12 @@ A "no" closes the task without code. That is a valid result.
 | AC15 | T08 | `A` and `I` appear as large numerals with only their own class, and notes without a numeral reserve no space |
 | AC16 | T09 | In Reading View, the gap above a caption is at most half the gap below it. Paper and bibliography titles have 28px below |
 | AC17 | T10 | In a 360px pane, the long-title fixture has a visibly larger numeral than title, in both views. Wide panes are unchanged |
+| AC18 | T11 | A wide numbered equation scrolls in its own block in panes of 360 and 1396px, and its number can be reached. Nothing else moves |
+| AC19 | T12 | Authors and abstract have no box or icon in paper notes, and title, sections and body are clearly different sizes |
+| AC20 | T13 | Labels are closer to their text than paragraphs are to each other, and the typed mark is flush right in both rendered views |
+| AC21 | T14 | Every documented reference opens its target and shows it on hover |
 
-K1–K7 also apply to AC13–AC17. Each task lists its exact steps.
+K1–K7 also apply to AC13–AC20. Each task lists its exact steps.
 
 ### 10.6 Not in v1.1
 

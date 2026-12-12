@@ -163,6 +163,9 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 - Validated decision: lines 372–377 keep the scroll inside the equation, and the block shows a keyboard focus ring.
 - Hypothesis: MathJax 4 may be able to break display equations across lines. That is a setting, not CSS, so a theme cannot turn it on.
 
+- Observed fact (T11, 2026-12-12): an equation with `\tag` ignored this rule, because MathJax writes a minimum width inline on it. Its parent, `.math-block`, scrolls instead. MathJax marks only these equations with `width="full"`, so the rule can leave the others alone.
+- Observed fact: the inner element needs `overflow: clip`. With `visible` or `auto`, a 4px vertical overhang made every short numbered equation an extra Tab stop.
+
 **6.5 Inline math slightly overhangs its line.**
 - Observed fact: after we removed the last paragraph's margin inside callouts, those with inline math grew vertical scrollbars.
 
@@ -217,6 +220,7 @@ HOME="$T/home" /Applications/Obsidian.app/Contents/MacOS/Obsidian \
 | At 404px wide, an open sidebar causes false overflow | Collapse both sidebars first |
 | The isolated app can freeze waiting for the macOS Keychain (seen on 2026-12-07) | Add `--use-mock-keychain` |
 | Setting `--font-text-size` by hand leaves `rem` at 16px | Set `baseFontSize` and call `app.updateFontSize()` |
+| Live Preview remembers the cursor, so a clicked equation stays open in later captures | Restart the app before comparing images |
 | Captures carry a color profile | Never read token colors from pixels |
 | `getComputedStyle` reports the requested font weight | Compare text width, or check the rendered font |
 

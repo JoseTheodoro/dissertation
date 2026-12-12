@@ -394,3 +394,40 @@ Gaps in pixels, from box edges:
 The first try (no margin above, 28px below) was replaced: the caption touched the scroll area of a wide table, and the code block missed the limit by 1px.
 
 Screenshots, assembled from real captures with the old version on the left: `t09-{paper,graphite}-reading-before-after.png` and `t09-{paper,graphite}-live-preview-before-after.png`. Also `t09-{paper,graphite}-titles.png` (each note in Reading View, then Live Preview) and `t09-focus.png`.
+
+## T11: numbered equations stay in the column
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `Math Probe` note. Isolated instance, offline
+- Change: one rule and one focus selector in `theme.css`, and two numbered equations in the stress note
+
+Sideways scroll of the note in Reading View:
+
+| Note and pane | Before | Now |
+|---|---|---|
+| Stress note, 360px | 519px | 0 |
+| Stress note, 1396px | 0; the equation ran 240px past the column | 0; the equation stays in the column |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC18 width | PASS | No sideways scroll at 360 and 1396px, in both rendered views |
+| AC18 scrollbar and number | PASS | One scrollbar. At the end of the scroll, (99.2) is fully visible |
+| AC18 keyboard | PASS | Tab reaches the wide equation, the arrow keys scroll it, and the short one is skipped, as before |
+| AC18 callout | PASS | A wide numbered equation in a theorem scrolls by itself. Before, the whole block scrolled |
+| AC18 nothing else moves | PASS | Every section of the stress note has the same position and height, to 0.1px |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS | Accented text, undo, redo and selection inside the equation, in Live Preview and Source Mode. A click opens its source |
+| K3 width | PASS | Also at 24px text |
+| K4 appearance | PASS | Captures below. Live Preview is pixel-identical in both modes |
+| K5 isolation | PASS, one difference | The fix applies to every note, as §3.3 requires. In Live Preview, an embedded note gets 12px more above a wide numbered equation, and 15px for its scrollbar. `Ordinary Note` was not opened; it has no math |
+| K6 access | PASS | Focus ring visible in both modes. No color changed |
+| K7 fallback | PASS | Both numbers shown in Default; no `!important`, `@import` or `url()` |
+
+**Known limit:** the number of a wide equation is out of view until the reader scrolls.
+
+Two earlier versions were replaced, because short numbered equations became extra Tab stops.
+
+Screenshots, from real captures with the old version on the left: `t11-{paper,graphite}-reading-before-after.png` and `t11-{paper,graphite}-live-preview-before-after.png`. Also `t11-focus.png` (Paper, then Graphite).
+
+The same session tried the ideas behind T12 to T14 in a temporary snippet. Those are prototypes, not results; AC19 to AC21 are NOT RUN.
