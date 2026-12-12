@@ -63,13 +63,47 @@ Use a fresh copy of `example-vault/`, with no `.obsidian` folder.
 8. Select the Default theme. All text, numbers and figures are still there.
 9. Delete `.obsidian/themes/Dissertation` and reopen. Compare the notes with the repository, apart from the ones you created or edited.
 
+## T09
+
+In Reading View, with **Font size** at 17.
+
+1. `Scientific Stress Test`, 99.6 and 99.7: each caption is clearly closer to its own table or figure than to what follows.
+2. Add a caption below the wide table. It does not touch the scrollbar. Undo.
+3. `Paper` and `References`: the space below the title looks like the space below a chapter title.
+
+## T11
+
+1. `Scientific Stress Test`, 99.4, Reading View, in a narrow pane: only the long equation scrolls, not the note. Scroll it to the end and see (99.2).
+2. Press Tab through 99.4. The focus ring appears on the long equations and skips (99.1).
+3. In Live Preview, click the long numbered equation, edit it and undo.
+
+## T12
+
+1. Create a note from `Templates/Paper.md`. Authors and abstract have no box or icon, in both views and both modes.
+2. The title, section, subsection and body text are clearly different sizes, also in a narrow pane.
+3. In Live Preview, type with accents in the author names and in the abstract. Undo.
+4. In a note without `dissertation-paper`, `> [!abstract]` keeps its color and icon.
+
+## T13
+
+1. `Scientific Stress Test`, 99.1 and 99.2, in both views: each label is clearly closer to its own text than to anything else.
+2. The four proofs: the mark is at the right edge in the first three. The formula in **Proof sketch** stays in the text.
+3. In Live Preview, click a mark. The source of the proof opens. Edit, then undo.
+
+## T14
+
+1. `Paper`, section 1, Reading View: hover each link. The source, theorem, equation, algorithm or table appears.
+2. Click each one. It opens the target and highlights it.
+3. Repeat step 1 in Live Preview, holding Cmd.
+4. No `^name` is visible in Reading View.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.
 
 1. Select Dissertation. Set **Font size** to 17, and clear any custom **Text font** and **Accent color**.
 2. Open a long note you know well, in both color modes. Nothing is missing or unreadable.
-3. If something looks wrong, turn off CSS snippets, then community plugins, one at a time. Note which one caused it.
+3. Turn off Theme School, or any other plugin that restyles notes. If something still looks wrong, turn off CSS snippets, then community plugins, one at a time. Note which one caused it.
 4. Write for a few minutes in a new note with accents and dead keys. Undo works.
 5. While writing a chapter, note each switch between writing and reading, and why (UX-001).
 6. After a full chapter, decide whether the line length is comfortable.

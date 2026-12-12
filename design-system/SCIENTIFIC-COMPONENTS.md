@@ -21,15 +21,16 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 | Argument | proof | Plain text, semibold label |
 | Illustration | example, remark, algorithm | Soft surface, semibold label |
 | Caption | caption | Small, muted, no box |
+| Paper opening | authors, abstract | In papers only: centered names, muted affiliation, slightly indented abstract |
 
 - Body text is upright. Italics are the author's choice.
-- Labels sit on their own line above the text.
+- Labels sit on their own line above the text, closer to it than one paragraph to the next.
 - Blocks can be collapsed. A collapsed block keeps its label and its control.
 - General notes and warnings keep their own color and icon.
 
 **SCI-H2 (HYPOTHESIS):** readers can tell formal and research statements apart by the side rule. The light rule has a contrast of only 1.36 in Paper and 1.50 in Graphite. *Test:* hide the labels and ask three readers to sort the blocks.
 
-**SCI-H3 (HYPOTHESIS):** the end-of-proof mark should sit at the right end of the last line. Today it takes a line of its own, on the left, because it is typed as a paragraph. An app could align a typed mark without ever generating one. *Test:* mock up both with a proof that ends in text and one that ends in an equation.
+**SCI-H3 (AS-IS, since T13):** the end-of-proof mark sits at the right end of the last line. The author types `$\square$` after the last word, or `\tag*{$\square$}` in a last equation. On a line of its own it also goes right, but takes an extra line. See the [comparison](../validation/screenshots/t13-paper-reading-before-after.png).
 
 ## Mathematics
 
@@ -37,10 +38,10 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 |---|---|
 | Inline and display math use the math engine's own font | AS-IS |
 | Display math is centered | AS-IS |
-| Long display math scrolls in its own block | AS-IS |
+| Long display math scrolls in its own block | AS-IS; with an equation number, since T11 |
 | Long inline math wraps at operators | AS-IS (host) |
-| A wide inline fraction scrolls the whole note | AS-IS (host); breaks principle P4 |
-| Equation numbers | Not designed; the fixtures contain none |
+| Wide inline math (`\dfrac`, roots, large brackets) scrolls the whole note | AS-IS (host); breaks principle P4 |
+| Equation numbers are typed with `\tag` and sit at the right. In a wide equation, the number shows only after scrolling | AS-IS (host) |
 
 ### UX-001: long equations interrupt reading
 
@@ -53,6 +54,8 @@ The owner noticed this while writing inference rules: long equations break the f
 | Math is wider than prose by default | HYPOTHESIS `SCI-H1` |
 
 **SCI-H1 (HYPOTHESIS):** letting math exceed the prose column reduces mode switching. A prototype fit the test equation in a 1227px block. In the writing view, the note then scrolled sideways by 151px, for a reason nobody investigated. The prototype used the system font. In Source Sans 3 the column is 163px narrower, so equations scroll sooner. Extra width cannot help when the pane is no wider than the column. *Test:* write a real section with inference rules using three strategies (scroll, wider block, line breaking) and count the mode switches.
+
+**Gap in the evidence:** UX-001 is about long inference rules, but the only rule in the stress note is short and never overflows. The long fixture is a polynomial. A rule is one large fraction, so breaking it at operators may not be possible. T07 adds a wide rule before testing any layout.
 
 ## Tables
 
@@ -79,7 +82,7 @@ The grid was kept because native cell editing, row and column dragging, and undo
 | Figures and captions align left | AS-IS |
 | Authored colors are preserved | AS-IS |
 
-**SCI-H5 (HYPOTHESIS):** a caption should sit closer to its own object. In the [stress test](../validation/screenshots/t03-graphite-reading-2.png), the table caption is as far from its table as from the next one. *Test:* halve the space above captions and check that ownership is clear at a glance.
+**SCI-H5 (AS-IS when reading, since T09):** a caption sits closer to its own object than to what follows. At 17px, the gap is 17px below a table and 14px below a figure, with at least 34px after the caption. A wide table also has its scrollbar in between. In Live Preview both gaps are still equal, because blank source lines set them. See the [comparison](../validation/screenshots/t09-paper-reading-before-after.png).
 
 **SCI-H6 (HYPOTHESIS):** figures with a white background are too bright in Graphite. Any fix must leave authored colors intact. *Test:* compare the original, a softer frame and an author-supplied dark version.
 
@@ -102,6 +105,7 @@ Contrast was measured. Whether neutral syntax helps or hurts when reading code h
 |---|---|
 | Footnotes link both ways and use small type | AS-IS |
 | Links are underlined; links to missing notes are dashed | AS-IS |
+| Links to theorems, equations, tables, figures and sources show them on hover | AS-IS (host) |
 | Quotations have a thin side rule and upright text | AS-IS |
 | Bibliography entries have a hanging indent | AS-IS when reading |
 | Diagrams render from text | AS-IS (host) |

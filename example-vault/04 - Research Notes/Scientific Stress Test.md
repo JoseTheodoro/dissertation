@@ -27,6 +27,19 @@ Every value, name and claim in this note is synthetic. It exists to test the lay
 >
 > $\square$
 
+> [!proof] Proof (mark after the last word)
+> The mark sits at the end of the last line, whether the proof is one line long or, like this one, wraps onto a second line. $\square$
+
+> [!proof] Proof (mark in the last equation)
+> The equation carries the mark in place of a number.
+>
+> $$
+> (g\circ f)(a)=g(f(a)) \tag*{$\square$}
+> $$
+
+> [!proof] Proof sketch
+> A formula that is not a mark stays in the text: $a \in A$
+
 > [!lemma] Lemma 99.1
 > A lemma supports a later result.
 
@@ -92,6 +105,16 @@ F(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5 + a_6 x^6 + a_7 x^7 +
 $$
 
 The sentence after a long equation should keep the normal column.
+
+Equation numbers are typed with `\tag`. The first fits the column and the second does not.
+
+$$
+(g\circ f)(a)=g(f(a)) \tag{99.1}
+$$
+
+$$
+G(x) = b_0 + b_1 x + b_2 x^2 + b_3 x^3 + b_4 x^4 + b_5 x^5 + b_6 x^6 + b_7 x^7 + b_8 x^8 + b_9 x^9 + b_{10} x^{10} + b_{11} x^{11} + b_{12} x^{12} \tag{99.2}
+$$
 
 ## 99.5 Code
 

@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** implementation baseline  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R21 are approved, and R13 and R14 wait for T05.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -157,7 +157,7 @@ Large chapter numeral is the explicit title of a native custom callout, not deri
 | `dissertation-part` | Larger heading/spacing, optional explicitly authored Roman numeral |
 | `dissertation-bibliography` | Compact bibliography; hanging indent for ordinary bibliography paragraphs when safely scoped |
 | `dissertation-appendix` | Chapter-like headings, manual appendix identifiers |
-| `dissertation-paper` | Editorial article presentation, one column |
+| `dissertation-paper` | Editorial article presentation, one column. Centered title at 1.76em, H2 at 1.25em, H3 at 1.08em; `authors` and `abstract` blocks (§5.1) |
 | `dissertation-wide` | Expanded content column, may be combined with another class |
 
 Reading View and Live Preview should be visually consistent where native rendering permits. Source Mode preserves syntax, text editing, selection, cursor positioning and line wrapping. Visual parity is not required for raw syntax. Only suppress redundant decorative icons on known scientific non-foldable callouts; do not hide collapse controls or editable source. Do not restyle properties, unrelated plugins or every nested heading via broad selectors.
@@ -171,11 +171,12 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 | Identifiers | Visual grammar |
 |---|---|
 | `definition`, `axiom`, `theorem`, `lemma`, `proposition`, `corollary`, `conjecture` | Semibold label, restrained thin rule or subtle left border; body normal or authored italics |
-| `proof` | Plain editorial text, bold label; author writes end-of-proof symbol |
+| `proof` | Plain editorial text, bold label; author writes end-of-proof symbol. A typed `$\square$` that ends the proof aligns right |
 | `hypothesis`, `research-question`, `limitation`, `contribution` | Neutral typographic label with modest emphasis |
 | `example`, `remark`, `algorithm` | Subtle surface or divider, consistent rhythm |
 | `caption` | Small, muted, unboxed authored caption; scoped to exact identifier |
 | `chapter-number` | Special layout only in chapter-class notes (see §4) |
+| `authors`, `abstract` | Special layout only in paper-class notes: centered names with muted affiliation, and a slightly indented abstract. Elsewhere they stay native |
 
 ```markdown
 > [!theorem] Theorem 2.1 — Composition
@@ -188,6 +189,8 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 >
 > $\square$
 ```
+
+In every block above except `caption` and `chapter-number`, the label sits closer to its text (0.25rem) than one paragraph to the next.
 
 Use native inline math `$...$`, display math `$$...$$`, and Mermaid when already supported by the app. Preserve native accessibility/interaction and avoid styling MathJax glyphs or diagram internals globally. Display math centered by default if supported; long expressions remain readable using native overflow or locally scrollable wrapper. Do not claim validation of mathematical correctness.
 
@@ -253,3 +256,84 @@ Each task produces one reviewable PR (or local diff if no remote authority), a s
 ## 9. Implementation order
 
 T01 (installable baseline) → T02 (writing and chapter) → T03 (science) → T04 (starter vault and release validation). See `TASKS.md` and `tasks/`. No task may introduce mandatory P1/P2 scope. Estimated 10–18 hours of active engineering for a personal-use MVP, assuming access to actual Obsidian for inspection/validation. This is not a delivery promise. Reduce nonessential cosmetic work before reducing editing safety or scientific readability.
+
+## 10. Version 1.1 (draft)
+
+Sections 1–9 stay in force. A requirement in §10.3 becomes part of the contract only when the owner records its decision in §10.4. The task that implements it then updates §§1–9. Status words are defined in [PRINCIPLES](design-system/PRINCIPLES.md#how-to-read-a-status).
+
+### 10.1 Direction (TO-BE, approved by the owner on 2026-12-06)
+
+- Scientific writing comes first. The theme is a working tool before it is a research project.
+- The theme is the first Dissertation product and the research environment for a future native macOS app on Apple Silicon.
+- v1.1 preserves the validated v1.0 behavior.
+- Evaluate a separate overflow strategy for math ([UX-001](UX-LEARNINGS.md)). Evaluation is approved; a wider layout is not.
+
+### 10.2 Baseline to preserve (AS-IS)
+
+The baseline is tag `1.0.0`, commit `746bd44`. Evidence is in the [final acceptance matrix](validation/results.md#final-acceptance-matrix).
+
+Every task that changes `theme.css` repeats these checks in a disposable vault, with Source Sans 3 at 17px:
+
+| ID | Check | Pass condition |
+|---|---|---|
+| K1 | Source | v1.0 notes need no edits, and their bytes are unchanged after viewing |
+| K2 | Editing | Accented typing, undo, redo and selection work around the changed element, in Live Preview and Source Mode |
+| K3 | Width | The stress note does not scroll sideways in panes of 360 and 1396px, in both rendered views |
+| K4 | Appearance | Real captures of the changed element in both views and both modes, compared by eye with the version before the task |
+| K5 | Isolation | `Ordinary Note` and an embedded chapter change only where the task says so |
+| K6 | Access | Focus rings are visible, and changed colors meet §3.1 |
+| K7 | Fallback | All text and numbers are readable in the Default theme; no `!important`, `@import` or `url()` in the CSS |
+
+### 10.3 Proposed requirements
+
+| ID | Outcome for the author | Task | Needs | Changes in §§1–9 if approved |
+|---|---|---|---|---|
+| R12 | The theme is proven in real writing, and friction is recorded | T05 | Nothing | None |
+| R13 | The line length suits a full day of reading | T06 | T05, D1 | §3.3: `72ch` |
+| R14 | A long inference rule can be read without leaving the text | T07 | T05, D1, D2 | §3.3 and §4.2: one opt-in class |
+| R15 | Appendices and parts can open with a numeral of their own | T08 | D3 | §4.1 and §5.1: numeral only in chapter notes |
+| R16 | Spacing shows which object a caption or title belongs to | T09 | D4 | None; §3.3 gives no value for these gaps |
+| R17 | A long chapter title does not outweigh its numeral in a narrow pane | T10 | D5 | §3.2: H1 at `2.12em` |
+| R18 | A wide numbered equation does not make the note scroll sideways | T11 | Nothing | None; fixes a defect against §3.3 |
+| R19 | A paper opens with title, authors and abstract, in a clear hierarchy | T12 | D6, D7 | §4.2 and §5.1: `authors`, and `abstract` in paper notes |
+| R20 | Labels sit with their statements, and a proof visibly ends at the right | T13 | D8, D9 | §5.1: position of the typed mark |
+| R21 | The author can refer to theorems, equations and sources | T14 | Nothing | None; documentation |
+
+**D1 and D2 are linked.** A narrower prose column makes equations scroll sooner, so line length is decided first.
+
+### 10.4 Owner decisions
+
+| ID | Question | Recommendation | Decide | Decision |
+|---|---|---|---|---|
+| D1 | Keep `72ch` (about 82 characters), or use `64ch` (about 73)? | None until both have been used | After T05 | Pending |
+| D2 | May display math be wider than prose? | Only as an opt-in per note, and only if `dissertation-wide` is not enough | After T05 | Pending |
+| D3 | May `dissertation-appendix` and `dissertation-part` show the large numeral? | Yes. Existing notes with both classes look the same | Any time | **Yes**, 2026-12-06 |
+| D4 | May captions sit closer to their object, and paper and bibliography titles get more space below? | Yes | Any time | **Yes**, 2026-12-06 |
+| D5 | May the chapter title shrink in narrow panes, as the numeral does? | Yes, if it can be done without disturbing the editor | Any time | **Yes**, on that condition, 2026-12-06 |
+| D6 | In paper notes, may `authors` become a new block and the built-in `abstract` lose its box and icon? | Yes, in paper notes only | Any time | **Yes**, 2026-12-12 |
+| D7 | In paper notes, may H2 and H3 be smaller (about 1.25 and 1.08)? | Yes | Any time | **Yes**, 2026-12-12 |
+| D8 | May labels sit closer to their text in scientific blocks? | Yes | Any time | **Yes**, 2026-12-12 |
+| D9 | May a typed `$\square$` at the end of a proof align right, using an internal MathJax attribute? | Yes. If the attribute changes, the mark returns to today's position | Any time | **Yes**, 2026-12-12 |
+
+A "no" closes the task without code. That is a valid result.
+
+### 10.5 Acceptance (v1.1)
+
+| ID | Task | Pass condition |
+|---|---|---|
+| AC12 | T05 | The real-vault check is recorded, at least five writing sessions are logged, and D1 and D2 are decided |
+| AC13 | T06 | The approved width is measured in both rendered views, and prose and code share one column |
+| AC14 | T07 | With the opt-in, a wide inference rule fits a 1396px pane in both views and the note does not scroll sideways. Without it, notes look like the approved T06 result |
+| AC15 | T08 | `A` and `I` appear as large numerals with only their own class, and notes without a numeral reserve no space |
+| AC16 | T09 | In Reading View, the gap above a caption is at most half the gap below it. Paper and bibliography titles have 28px below |
+| AC17 | T10 | In a 360px pane, the long-title fixture has a visibly larger numeral than title, in both views. Wide panes are unchanged |
+| AC18 | T11 | A wide numbered equation scrolls in its own block in panes of 360 and 1396px, and its number can be reached. Nothing else moves |
+| AC19 | T12 | Authors and abstract have no box or icon in paper notes, and title, sections and body are clearly different sizes |
+| AC20 | T13 | Labels are closer to their text than paragraphs are to each other, and the typed mark is flush right in both rendered views |
+| AC21 | T14 | Every documented reference opens its target and shows it on hover |
+
+K1–K7 also apply to AC13–AC20. Each task lists its exact steps.
+
+### 10.6 Not in v1.1
+
+Everything out of scope in §1.1, the native app, print styles (R09), Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. The manifest stays at `1.0.0` until the owner asks for a release.

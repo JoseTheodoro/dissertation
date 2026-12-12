@@ -313,3 +313,228 @@ Date: 2026-12-06. No theme change, and Obsidian was not run.
 - The owner chose the MIT license and the author name Theodoro. `LICENSE` and `manifest.json` are updated, which closes the AC11 limit in the matrix above.
 - `screenshot.png` is the same T04 capture, reduced to 512×288.
 - The README now names every kind of inline math that does not wrap.
+
+## v1.1 specification
+
+Date: 2026-12-06. Documentation only: `theme.css`, `manifest.json` and the vault did not change, and Obsidian was not run.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Release matches the repository | PASS | SHA-256 of `theme.css` and `manifest.json` in GitHub release `1.0.0` equals the local files |
+| Token contrast recalculated | PASS | 13 of the 14 pairs in `TOKENS.md` match. `on-accent` on `accent` was not repeated; its colors are the same as `accent` on `canvas` |
+| Local links in documents | PASS | 61 links and their anchors resolve, vault excluded |
+| AC12 to AC17 | NOT RUN | v1.1 has not started |
+
+Found while reading the fixtures:
+
+- The stress note has no long inference rule, which is the case UX-001 describes. T07 adds one.
+- `pipeline.svg` has white space of its own, so it exaggerates the gap above its caption.
+
+## T05: preparation
+
+Date: 2026-12-06. Obsidian 1.15.1, macOS 27.2.1, 17px text, isolated instance with a copy of `example-vault/`. `theme.css` did not change. The owner's vault was only read (settings and plugin files, no notes).
+
+| Check | Result | Evidence |
+|---|---|---|
+| Width snippet | PASS | Column 608px without it and 541px with it. Prose and code match in both rendered views, and the stress note does not scroll sideways |
+| Numeral at 64ch | PASS after fix | The first snippet shrank it in a wide pane. Now 72px in a 1396px pane and 51px in a 360px pane, in both rendered views |
+| Theme School 0.2.1, **Live on** | **CONFLICT** | With an unedited preset, it sets 47 variables inline on `body`: 700px column, 16px text, system font, purple accent. The width snippet has no effect |
+| Owner's vault, settings | Conflict likely | Dissertation is selected and identical to `1.0.0`, but Theme School is enabled with **Live on**. Its effect there was not observed |
+| Other two plugins | No conflict found | Stylesheets read; not run |
+| Real-vault steps 1 to 4, writing sessions | NOT RUN | Owner |
+| Note bytes | PASS | Disposable notes identical to the repository |
+
+If Theme School was on when UX-001 was noticed, the theme was not being shown as designed. T05 should confirm the observation without it.
+
+## T05: real vault
+
+Date: 2026-12-07. Obsidian 1.15.1. Evidence: one capture from the owner, who replied "OK". It shows manuscript text, so it is not stored here.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Theme School conflict | Closed | The plugin is no longer installed (settings read) |
+| Long note in Paper | PASS | Source Sans 3, neutral colors, a column of about 608px and 28px leading, which matches 17px text |
+| Plugins still on | No conflict seen | Latex Suite and Typeset |
+| Long note in Graphite; accents, dead keys and undo | NOT CONFIRMED | Not visible in the capture |
+| `\not\models` | Host defect | The slash is misplaced in Dissertation and in Default, reproduced in an isolated vault. `\nvDash` is correct |
+| Writing sessions | 0 of 5 logged | |
+
+## T09: spacing that shows what belongs together
+
+- Date: 2026-12-07
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `Caption Test` note. Isolated instance, offline
+- Change: two rules in `theme.css`, Reading View only
+
+Gaps in pixels, from box edges:
+
+| Caption below | Above, before | Above, now | Below, before | Below, now |
+|---|---|---|---|---|
+| Table 99.1 (stress note) | 27.5 | 17 | 27.5 | 47.6 |
+| Figure 99.1 (stress note) | 13.9 | 13.6 | 13.9 | 34 |
+| Mermaid diagram | 13.9 | 3.4, plus the diagram's own padding | 13.9 | 34 |
+| Code block | 15 | 15 | 13.9 | 34 |
+| Wide table, from its last rule | 42.5 | 32 | 13.9 | 34 |
+| Wide table, from its scroll area | 13.9 | 3.4 | 13.9 | 34 |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC16 captions | PASS | The gap above is at most half the gap below for both captions in the stress note |
+| AC16 wide table | PASS | The caption does not touch the scrollbar. Measured from the last rule, the gap is not half, because the scrollbar takes 15px |
+| AC16 titles | PASS | 28px in `Paper` (was 13.6) and `References` (was 8.5). Chapter, appendix, part, cover, abstract, acknowledgments and ordinary titles did not change |
+| AC16 Live Preview | PASS | All gaps unchanged. Paper captures are identical; Graphite differs by 27 pixels, at most 4 of 255 levels |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS | Accented text, undo, redo and selection in a caption, in Live Preview and Source Mode |
+| K3 width | PASS | No sideways note scroll in panes of 360 and 1396px, at 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below, in both views and modes |
+| K5 isolation | PASS | Ordinary title and embedded chapter unchanged. An embedded paper gets the new title gap, as expected |
+| K6 access | PASS | The wide table shows its focus ring in both modes, and the ring does not cover the caption. No color changed |
+| K7 fallback | PASS | Every caption and number shown in Default; no `!important`, `@import` or `url()` |
+
+The first try (no margin above, 28px below) was replaced: the caption touched the scroll area of a wide table, and the code block missed the limit by 1px.
+
+Screenshots, assembled from real captures with the old version on the left: `t09-{paper,graphite}-reading-before-after.png` and `t09-{paper,graphite}-live-preview-before-after.png`. Also `t09-{paper,graphite}-titles.png` (each note in Reading View, then Live Preview) and `t09-focus.png`.
+
+## T11: numbered equations stay in the column
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `Math Probe` note. Isolated instance, offline
+- Change: one rule and one focus selector in `theme.css`, and two numbered equations in the stress note
+
+Sideways scroll of the note in Reading View:
+
+| Note and pane | Before | Now |
+|---|---|---|
+| Stress note, 360px | 519px | 0 |
+| Stress note, 1396px | 0; the equation ran 240px past the column | 0; the equation stays in the column |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC18 width | PASS | No sideways scroll at 360 and 1396px, in both rendered views |
+| AC18 scrollbar and number | PASS | One scrollbar. At the end of the scroll, (99.2) is fully visible |
+| AC18 keyboard | PASS | Tab reaches the wide equation, the arrow keys scroll it, and the short one is skipped, as before |
+| AC18 callout | PASS | A wide numbered equation in a theorem scrolls by itself. Before, the whole block scrolled |
+| AC18 nothing else moves | PASS | Every section of the stress note has the same position and height, to 0.1px |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS | Accented text, undo, redo and selection inside the equation, in Live Preview and Source Mode. A click opens its source |
+| K3 width | PASS | Also at 24px text |
+| K4 appearance | PASS | Captures below. Live Preview is pixel-identical in both modes |
+| K5 isolation | PASS, one difference | The fix applies to every note, as §3.3 requires. In Live Preview, an embedded note gets 12px more above a wide numbered equation, and 15px for its scrollbar. `Ordinary Note` was not opened; it has no math |
+| K6 access | PASS | Focus ring visible in both modes. No color changed |
+| K7 fallback | PASS | Both numbers shown in Default; no `!important`, `@import` or `url()` |
+
+**Known limit:** the number of a wide equation is out of view until the reader scrolls.
+
+Two earlier versions were replaced, because short numbered equations became extra Tab stops.
+
+Screenshots, from real captures with the old version on the left: `t11-{paper,graphite}-reading-before-after.png` and `t11-{paper,graphite}-live-preview-before-after.png`. Also `t11-focus.png` (Paper, then Graphite).
+
+The same session tried the ideas behind T12 to T14 in a temporary snippet. Those are prototypes, not results; AC19 to AC21 are NOT RUN.
+
+## T12: paper opening
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus temporary notes for folding and embedding. Isolated instance, offline
+- Change: `authors` and `abstract` blocks and smaller H2 and H3 in paper notes; a longer `Paper` fixture; a new `Templates/Paper.md`
+
+| Level in a paper | Before | Now |
+|---|---|---|
+| Title | 29.9px | 29.9px |
+| H2 | 25px | 21.3px |
+| H3 | 20.1px | 18.4px |
+| H4 and body | 17px | 17px |
+| Abstract | 17px | 16px |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC19 no box or icon | PASS | Both blocks, both views and modes. A foldable abstract keeps its icon and control, like other blocks |
+| AC19 hierarchy | PASS | Sizes above, the same at 360 and 1396px |
+| AC19 contrast | PASS | Lowest: 5.74 in Paper and 6.97 in Graphite, for the affiliation |
+| AC19 outside papers | PASS | `abstract` and `authors` stay native in an ordinary note |
+| AC19 Default | PASS | Names, institution and abstract are readable |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS | One odd result came from the test itself; see below |
+| K3 width | PASS | `Paper` at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below |
+| K5 isolation | PASS | Seven other notes, the stress note included, have identical positions, sizes and colors in both rendered views |
+| K6 access | PASS | Contrast above. Focus rules did not change |
+| K7 fallback | PASS | No `!important`, `@import` or `url()` |
+| Template | PASS | Inserted with the native Templates plugin; the note matches the template |
+
+**Odd result, probably explained in T13.** Once, scripted typing in the author names gave an unexpected text, which the script did not record. In T13 the same symptom came from a test window without keyboard focus, in the Default theme too.
+
+**Known limit:** an ordinary note embedded in a paper shows its `abstract` and `authors` in the paper style, because it inherits from the host, as heading sizes already do.
+
+Screenshots, from real captures with the old version on the left: `t12-{paper,graphite}-reading-before-after.png` and `t12-{paper,graphite}-live-preview-before-after.png`. Also `t12-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview).
+
+## T13: theorem and proof rhythm
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary `T13 Probe` note. Isolated instance, offline
+- Change: two rules in `theme.css`, replacing one from T12, and three proofs in the stress note
+
+Gap between a label and its text, the same at 360 and 1396px:
+
+| Block | Before | Now |
+|---|---|---|
+| Text blocks | 13.6px | 4.3px |
+| Algorithm with code | 15px | 4.3px |
+| Block that starts with display math, Reading View | 13.6px | 11.9px, the margin of the equation |
+| Caption and native callouts | 13.6px | 13.6px |
+| Between two paragraphs, for comparison | 13.6px | 13.6px |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC20 labels | PASS | Table above, for all block types, in both rendered views |
+| AC20 mark | PASS | 0px from the right edge and level with the last line, in both rendered views. Also right on a line of its own. In a last equation, `\tag*` puts it there without our CSS |
+| AC20 only the mark | PASS | Another formula, a mark in an earlier paragraph, a native note and text outside a proof are not affected |
+| AC20 mark does not fit | PASS | It moves to the next line, without overlap, in both rendered views |
+| AC20 fallback | PASS | With `data-latex` removed, the mark returns to the text |
+| K1 source | PASS | Notes identical to the originals after the checks in this table. See **Stray input** |
+| K2 editing | PASS | Accented text, undo, redo and selection in a proof, a label and a theorem, in Live Preview and Source Mode. Clicking the mark opens its source |
+| K3 width | PASS | Stress note at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below |
+| K5 isolation | PASS | Seven notes with no scientific block except captions have identical positions, sizes and colors. `Paper` changes as expected |
+| K6 access | PASS | No color or focus rule changed. A folded proof opens |
+| K7 fallback | PASS | Every mark shown in Default; no `!important`, `@import` or `url()` |
+
+**Focus and scripted typing.** The app was started 12 times, four per theme. The first scripted edit went after the block in 3 of 4 starts with Default, 4 of 4 with the T12 theme and 4 of 4 with this one, always in a window without focus. All 25 edits with focus were right, so the cause is the test and not the theme.
+
+**Stray input.** During those runs, the characters `ldes:` appeared in the disposable copy. No script types them. They were probably typed by a person while the test window had focus. No repository file was affected.
+
+**Known limit:** if the last paragraph of a proof has text after `$\square$`, the mark still moves right, because CSS cannot see that text.
+
+Screenshots, from real captures with the old version on the left: `t13-{paper,graphite}-reading-before-after.png` and `t13-{paper,graphite}-live-preview-before-after.png`. Also `t13-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview), and `t13-mark-next-line.png`.
+
+## T14: references, equations and algorithms
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a temporary note with 14 link formats. Isolated instance, offline
+- Change: documentation, examples in `Paper` and identifiers in `References`. `theme.css` did not change
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC21 hover | PASS | All 7 links in `Paper` show the right target, in both rendered views, in Dissertation and in Default. Live Preview was tested with Cmd held |
+| AC21 click | PASS | All 7 open the right note and highlight the target, in view, in both themes. Tested in Reading View |
+| AC21 identifiers hidden | PASS | None visible in Reading View |
+| Figure identifier | PASS | Hover and click, in the temporary note |
+| Width | PASS | `Paper` does not scroll sideways at 360 and 1396px, in both rendered views |
+| Note bytes | PASS | All notes identical to the originals after testing |
+| Paper template | NOT RUN | The mark moved to the last line, as documented. The template was not inserted again |
+| Ctrl on Windows and Linux; other Markdown tools | NOT RUN | Not available |
+
+Citation formats that were rejected:
+
+| Source | Problem |
+|---|---|
+| `[[References#^author-a\|[1]]]` | The closing bracket stays outside the link |
+| `[[[References#^author-a\|1]]]` | The link points to a note that does not exist |
+| `[[1](…), [2](…)]` | Live Preview shows the raw source. Escaping the outer brackets fixes it |
+
+**About the test.** Several hover runs found no preview at all, and later runs with a longer wait found all of them. The wait is the likely cause, but it was not isolated.
+
+Screenshots: `t14-hover.png` (Paper, then Graphite) and `t14-{paper,graphite}-references.png` (Reading View, then Live Preview).

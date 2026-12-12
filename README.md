@@ -4,7 +4,7 @@
 
 Tema monocromático para escrever textos longos no Obsidian. Só CSS: sem plugins, build ou recursos remotos. Tem dois modos, Paper (claro) e Graphite (escuro).
 
-Estado: pronto para uso pessoal no ambiente testado (veja [Compatibilidade](#compatibilidade)). Ainda não é um lançamento público.
+Estado: [versão 1.0.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0), testada em um único ambiente (veja [Compatibilidade](#compatibilidade)).
 
 ## Instalação
 
@@ -67,7 +67,7 @@ O numeral é texto seu: aceita `1`, `100`, `IV` ou `A`, e nada é numerado autom
 | `dissertation-acknowledgments` | Prosa normal |
 | `dissertation-dedication` | Texto centralizado |
 | `dissertation-bibliography` | Entradas compactas, com recuo na segunda linha em Reading View |
-| `dissertation-paper` | Artigo, com título menor e centralizado |
+| `dissertation-paper` | Artigo: título centralizado, autores, resumo e seções menores |
 | `dissertation-wide` | Usa a largura toda do painel. Combina com as outras |
 
 Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `example-vault/`.
@@ -91,12 +91,38 @@ Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `exam
 | `proof` | Texto simples com rótulo em negrito |
 | `example`, `remark`, `algorithm` | Fundo suave |
 | `caption` | Legenda pequena, escrita logo abaixo da tabela ou figura |
+| `authors`, `abstract` | Só em artigos: autores centralizados, com a instituição no corpo do bloco, e resumo com recuo |
+
+Para fechar uma prova, digite `$\square$` depois da última palavra, e o tema o alinha à direita. Se ela termina numa equação em bloco, use `\tag*{$\square$}` dentro da equação.
 
 Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
 
 Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Frações largas, raízes e parênteses grandes (`\left( … \right)`) não quebram e podem fazer a nota rolar para o lado, então use `$$` nesses casos.
 
+Para satisfação lógica, prefira `\vDash` e `\nvDash`. No Obsidian 1.15.1, `\models` sai pequeno e `\not\models` desloca o traço da negação, em qualquer tema.
+
 `04 - Research Notes/Scientific Stress Test.md`, no vault de exemplo, mostra tudo isso junto.
+
+### Citar e referenciar
+
+Dê um identificador ao que quer citar e crie um link para ele. Ao passar o mouse, o Obsidian mostra o teorema, a equação ou a fonte sem sair da frase. No Live Preview, segure `Cmd` (`Ctrl` no Windows e no Linux). Isso é nativo e depende do plugin **Page preview** ligado.
+
+| Para | No alvo | No texto |
+|---|---|---|
+| Teorema, algoritmo ou tabela | `^thm-1` em linha própria depois do bloco, com uma linha vazia antes e outra depois | `[Theorem 1](#^thm-1)` |
+| Equação | `\tag{1}` dentro dela e `^eq-1` depois, da mesma forma | `[(1)](#^eq-1)` |
+| Figura | `^fig-1` no fim da linha da imagem | `[Figure 1](#^fig-1)` |
+| Fonte, por autor | `^author-a` no fim da entrada em `References` | `([Author A, Year](References.md#^author-a))` |
+| Fonte, por número | O mesmo | `\[[1](References.md#^author-a), [2](References.md#^author-b)\]` |
+
+- Ajuste o caminho até `References.md` conforme a pasta da nota.
+- Nas citações por número, mantenha as barras antes dos colchetes externos. Sem elas, o link quebra no Live Preview.
+- Os identificadores aparecem no Live Preview e somem no Reading View.
+- Os números são texto seu. Se renumerar um teorema, corrija também os links.
+
+Para algoritmos com matemática, use uma lista numerada dentro de `algorithm`, porque blocos de código não mostram fórmulas. A numeração recomeça em cada nível.
+
+`04 - Research Notes/Layout Fixtures/Paper.md` tem exemplos prontos para copiar.
 
 ### Escrever com foco
 

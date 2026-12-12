@@ -64,7 +64,7 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 | §5.1: built-in callouts keep native semantics | Titles use ink; icon and background keep color | Orange title was hard to read in Paper | Validated decision |
 | §5.2: syntax colors | Neutral; keywords bold | Legibility on the code surface | Contrast is validated; usefulness while coding is a hypothesis |
 | §7: separate responsive section | Responsive rules sit beside what they change | Only one query exists | Observed fact |
-| §2: `tasks/`, `LICENSE` | Missing | Task files are in the root; the license needs the owner | Unresolved issue |
+| §2: `tasks/` | T01 to T04 are in the root; v1.1 tasks are in `tasks/` | The owner put the first four there | Unresolved issue |
 
 ## 3. Obsidian limitations
 
@@ -163,8 +163,15 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 - Validated decision: lines 372–377 keep the scroll inside the equation, and the block shows a keyboard focus ring.
 - Hypothesis: MathJax 4 may be able to break display equations across lines. That is a setting, not CSS, so a theme cannot turn it on.
 
+- Observed fact (T11, 2026-12-12): an equation with `\tag` ignored this rule, because MathJax writes a minimum width inline on it. Its parent, `.math-block`, scrolls instead. MathJax marks only these equations with `width="full"`, so the rule can leave the others alone.
+- Observed fact: the inner element needs `overflow: clip`. With `visible` or `auto`, a 4px vertical overhang made every short numbered equation an extra Tab stop.
+
 **6.5 Inline math slightly overhangs its line.**
 - Observed fact: after we removed the last paragraph's margin inside callouts, those with inline math grew vertical scrollbars.
+
+**6.6 `\models` uses a fallback glyph.**
+- Technical limitation: in MathJax 4.1.3 as shipped with Obsidian 1.15.1, `\models` becomes U+22A7, drawn small in a fallback font. `\not\models` puts the slash against the symbol before it. The Default theme does the same.
+- Observed fact: `\vDash`, `\nvDash` and `\not\vDash` render correctly. Found in the owner's real writing (T05), not by the fixtures.
 
 ## 7. Workarounds and technical debt
 
@@ -211,6 +218,12 @@ HOME="$T/home" /Applications/Obsidian.app/Contents/MacOS/Obsidian \
 | An old view can still be in the DOM after a file opens | Wait until the active view shows the right file |
 | Sections below the fold are missing from the DOM | Use a very tall viewport |
 | At 404px wide, an open sidebar causes false overflow | Collapse both sidebars first |
+| The isolated app can freeze waiting for the macOS Keychain (seen on 2026-12-07) | Add `--use-mock-keychain` |
+| Setting `--font-text-size` by hand leaves `rem` at 16px | Set `baseFontSize` and call `app.updateFontSize()` |
+| Scripted typing lands after the block if the test window has no focus, in any theme | Turn on `Emulation.setFocusEmulationEnabled` in the DevTools protocol |
+| The test window can take the keyboard from the person at the Mac | Compare note bytes at the end, and avoid running while someone types |
+| Hover previews are missed after a short wait | Wait 1.5s; with 1.1s, whole runs found none |
+| Live Preview remembers the cursor, so a clicked equation stays open in later captures | Restart the app before comparing images |
 | Captures carry a color profile | Never read token colors from pixels |
 | `getComputedStyle` reports the requested font weight | Compare text width, or check the rendered font |
 
