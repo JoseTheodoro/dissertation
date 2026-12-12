@@ -21,6 +21,7 @@ Statuses are defined in [PRINCIPLES](PRINCIPLES.md). The source syntax is in [MA
 | Argument | proof | Plain text, semibold label |
 | Illustration | example, remark, algorithm | Soft surface, semibold label |
 | Caption | caption | Small, muted, no box |
+| Paper opening | authors, abstract | In papers only: centered names, muted affiliation, slightly indented abstract |
 
 - Body text is upright. Italics are the author's choice.
 - Labels sit on their own line above the text.

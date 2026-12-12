@@ -431,3 +431,40 @@ Two earlier versions were replaced, because short numbered equations became extr
 Screenshots, from real captures with the old version on the left: `t11-{paper,graphite}-reading-before-after.png` and `t11-{paper,graphite}-live-preview-before-after.png`. Also `t11-focus.png` (Paper, then Graphite).
 
 The same session tried the ideas behind T12 to T14 in a temporary snippet. Those are prototypes, not results; AC19 to AC21 are NOT RUN.
+
+## T12: paper opening
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus temporary notes for folding and embedding. Isolated instance, offline
+- Change: `authors` and `abstract` blocks and smaller H2 and H3 in paper notes; a longer `Paper` fixture; a new `Templates/Paper.md`
+
+| Level in a paper | Before | Now |
+|---|---|---|
+| Title | 29.9px | 29.9px |
+| H2 | 25px | 21.3px |
+| H3 | 20.1px | 18.4px |
+| H4 and body | 17px | 17px |
+| Abstract | 17px | 16px |
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC19 no box or icon | PASS | Both blocks, both views and modes. A foldable abstract keeps its icon and control, like other blocks |
+| AC19 hierarchy | PASS | Sizes above, the same at 360 and 1396px |
+| AC19 contrast | PASS | Lowest: 5.74 in Paper and 6.97 in Graphite, for the affiliation |
+| AC19 outside papers | PASS | `abstract` and `authors` stay native in an ordinary note |
+| AC19 Default | PASS | Names, institution and abstract are readable |
+| K1 source | PASS | All notes identical to the originals after testing |
+| K2 editing | PASS, one unexplained event | See below |
+| K3 width | PASS | `Paper` at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K4 appearance | PASS | Captures below |
+| K5 isolation | PASS | Seven other notes, the stress note included, have identical positions, sizes and colors in both rendered views |
+| K6 access | PASS | Contrast above. Focus rules did not change |
+| K7 fallback | PASS | No `!important`, `@import` or `url()` |
+| Template | PASS | Inserted with the native Templates plugin; the note matches the template |
+
+**Unexplained event.** Once, in Live Preview, scripted typing in the author names gave an unexpected text, and undo restored the original. The script did not record what was inserted. It did not happen again in 23 attempts, including two replays of the same sequence. The owner should watch for it in real writing.
+
+**Known limit:** an ordinary note embedded in a paper shows its `abstract` and `authors` in the paper style, because it inherits from the host, as heading sizes already do.
+
+Screenshots, from real captures with the old version on the left: `t12-{paper,graphite}-reading-before-after.png` and `t12-{paper,graphite}-live-preview-before-after.png`. Also `t12-narrow.png`, at 360px (Paper, then Graphite; Reading View, then Live Preview).

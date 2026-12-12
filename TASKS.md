@@ -53,7 +53,7 @@ Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-ve
 | [T09](tasks/T09-ownership-spacing.md) | Captions and titles that clearly belong to their content | D4 | Agent | 1–2h | AC16 | PASS |
 | [T10](tasks/T10-narrow-titles.md) | Balanced chapter openings in narrow panes | D5 | Agent | 1–3h | AC17 | Ready |
 | [T11](tasks/T11-numbered-equations.md) | Numbered equations that stay in the column | Nothing | Agent | 1–2h | AC18 | PASS |
-| [T12](tasks/T12-paper-opening.md) | A paper with title, authors and abstract | D6, D7 | Agent | 2–3h | AC19 | Draft |
+| [T12](tasks/T12-paper-opening.md) | A paper with title, authors and abstract | D6, D7 | Agent | 2–3h | AC19 | PASS |
 | [T13](tasks/T13-proof-rhythm.md) | Theorems and proofs that are easier to scan | D8, D9 | Agent | 1–3h | AC20 | Draft |
 | [T14](tasks/T14-reference-guide.md) | Working references to theorems, equations and sources | Owner approval | Agent | 1–2h | AC21 | Draft |
 

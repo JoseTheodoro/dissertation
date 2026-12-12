@@ -67,7 +67,7 @@ O numeral é texto seu: aceita `1`, `100`, `IV` ou `A`, e nada é numerado autom
 | `dissertation-acknowledgments` | Prosa normal |
 | `dissertation-dedication` | Texto centralizado |
 | `dissertation-bibliography` | Entradas compactas, com recuo na segunda linha em Reading View |
-| `dissertation-paper` | Artigo, com título menor e centralizado |
+| `dissertation-paper` | Artigo: título centralizado, autores, resumo e seções menores |
 | `dissertation-wide` | Usa a largura toda do painel. Combina com as outras |
 
 Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `example-vault/`.
@@ -91,6 +91,7 @@ Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `exam
 | `proof` | Texto simples com rótulo em negrito |
 | `example`, `remark`, `algorithm` | Fundo suave |
 | `caption` | Legenda pequena, escrita logo abaixo da tabela ou figura |
+| `authors`, `abstract` | Só em artigos: autores centralizados, com a instituição no corpo do bloco, e resumo com recuo |
 
 Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
 
