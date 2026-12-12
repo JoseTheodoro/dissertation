@@ -270,7 +270,7 @@ Sections 1–9 stay in force. A requirement in §10.3 becomes part of the contra
 
 ### 10.2 Baseline to preserve (AS-IS)
 
-The baseline is tag `1.0.0`, commit `746bd44`. Evidence is in the [final acceptance matrix](validation/results.md#final-acceptance-matrix).
+The baseline is tag `1.0.0`, commit `ff324bb`. Evidence is in the [final acceptance matrix](validation/results.md#final-acceptance-matrix).
 
 Every task that changes `theme.css` repeats these checks in a disposable vault, with Source Sans 3 at 17px:
 
@@ -336,4 +336,4 @@ K1–K7 also apply to AC13–AC20. Each task lists its exact steps.
 
 ### 10.6 Not in v1.1
 
-Everything out of scope in §1.1, the native app, print styles (R09), Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. The manifest stays at `1.0.0` until the owner asks for a release.
+Everything out of scope in §1.1, the native app, print styles (R09), Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. Release `1.1.0`, requested by the owner on 2026-12-12, has R16 and R18 to R21. R12 to R15 and R17 stay open.

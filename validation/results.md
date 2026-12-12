@@ -538,3 +538,20 @@ Citation formats that were rejected:
 **About the test.** Several hover runs found no preview at all, and later runs with a longer wait found all of them. The wait is the likely cause, but it was not isolated.
 
 Screenshots: `t14-hover.png` (Paper, then Graphite) and `t14-{paper,graphite}-references.png` (Reading View, then Live Preview).
+
+## Release 1.1.0
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus the temporary T14 note. Theme folder deleted and installed again from `manifest.json` and `theme.css`
+
+| Check | Result | Evidence |
+|---|---|---|
+| Version | PASS | Obsidian lists Dissertation 1.1.0 |
+| Width and content | PASS | 28 notes, in both rendered views and both modes, at 360 and 1396px: none is empty or scrolls sideways |
+| Paper template | PASS | Opened in Reading View; the proof mark is flush right. It was not inserted through the Templates command again |
+| Note bytes | PASS | All notes identical after testing |
+| T05 writing sessions | NOT RUN | 0 of 5 logged. The owner chose to release first |
+| Windows, Linux, mobile | NOT RUN | Not available |
+
+On the same day, the co-author lines were removed from all commit messages, so commit hashes changed and tag `1.0.0` moved to `ff324bb`. The files in every commit are the same.

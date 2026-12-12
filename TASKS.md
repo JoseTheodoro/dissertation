@@ -1,6 +1,6 @@
 # Dissertation — Vertical implementation plan
 
-**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). v1.1 is in progress. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
+**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). Release [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0) adds T09 and T11 to T14; T05 to T08 and T10 stay open. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
 
 **Baseline:** SPEC v1.0. **Method:** tracer bullets; one task = one reviewable PR. Each task must leave an installable theme and a usable demo note. Run in order; no mandatory P1/P2 features.
 
@@ -32,7 +32,8 @@ P1: single-note print/review styles, optional Style Settings, additional actual 
 - [x] Choose the GitHub account and which files to publish: `JoseTheodoro/dissertation`, everything.
 - [x] Make the first commit.
 - [x] Make a 512×288 version of `screenshot.png`, the size Obsidian recommends.
-- [x] Create a GitHub release. Its `theme.css` and `manifest.json` match commit `746bd44`.
+- [x] Create a GitHub release. Its `theme.css` and `manifest.json` match commit `ff324bb`.
+- [x] Create release 1.1.0 with the paper improvements. Checks are in [results](validation/results.md#release-110).
 - [ ] Submit the theme at community.obsidian.md. Not confirmed from this repository.
 
 **Housekeeping**

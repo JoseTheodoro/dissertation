@@ -4,7 +4,7 @@
 
 Tema monocromático para escrever textos longos no Obsidian. Só CSS: sem plugins, build ou recursos remotos. Tem dois modos, Paper (claro) e Graphite (escuro).
 
-Estado: [versão 1.0.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0), testada em um único ambiente (veja [Compatibilidade](#compatibilidade)).
+Estado: [versão 1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0), testada em um único ambiente (veja [Compatibilidade](#compatibilidade)).
 
 ## Instalação
 
