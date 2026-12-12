@@ -1,6 +1,6 @@
 # T14: Guide to references, equations and algorithms
 
-**Status:** draft, waiting for the owner. **Requirement:** R21. **Estimate:** 1–2h. **PR title:** `docs: explain references, numbered equations and algorithms`.
+**Depends on:** nothing; approved 2026-12-12. **Requirement:** R21. **Estimate:** 1–2h. **PR title:** `docs: explain references, numbered equations and algorithms`.
 
 ## User story
 

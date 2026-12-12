@@ -99,9 +99,33 @@ Identifiers stay in English. Labels can be in any language: `> [!theorem] Teorem
 | Table | Markdown table; the author sets the alignment |
 | Footnote | `[^1]` and `[^1]: Text.` |
 | Link | Relative Markdown links are preferred |
+| Equation number | `\tag{1}` inside the equation, typed by the author |
+| Algorithm with math | A numbered list inside an `algorithm` block; nested steps restart at 1 |
 | Bibliography entry | One paragraph per entry, typed by the author |
 
 The description of a figure is for people who cannot see it. The caption is for everyone, so they should not be the same text.
+
+## References and citations
+
+A target gets a typed identifier, and the text links to it. Obsidian opens the target on click and shows it on hover.
+
+```markdown
+> [!theorem] Theorem 1 — Composition
+> The composition of two total functions is total.
+
+^thm-1
+
+By [Theorem 1](#^thm-1), as in ([Author A, Year](References.md#^author-a)).
+```
+
+| Target | Identifier |
+|---|---|
+| Block, equation or table | On its own line after it, between blank lines |
+| Figure or bibliography entry | At the end of the same line |
+
+- The link text is typed, so it must be corrected by hand after renumbering.
+- Numeric citations need escaped outer brackets: `\[[1](References.md#^author-a)\]`. Without the backslashes, two citations in one pair of brackets break in Live Preview.
+- `^name` is Obsidian notation. Other Markdown tools may show it as text and open the file without finding the target. This was not tested.
 
 ## Numbering
 
@@ -111,9 +135,7 @@ The description of a figure is for people who cannot see it. The caption is for 
 
 ## Not decided
 
-- Cross-references to a theorem, figure or equation.
-- Equation numbers.
-- Citations linked to bibliography entries.
+- Automatic cross-references, equation numbers and citations.
 - A machine-readable order of files. The starter vault uses a Contents note with typed links.
 
 The theme leaves out automatic numbering and citation processing on purpose. That does not settle the question for a future app.

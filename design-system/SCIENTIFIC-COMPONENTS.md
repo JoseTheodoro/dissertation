@@ -105,6 +105,7 @@ Contrast was measured. Whether neutral syntax helps or hurts when reading code h
 |---|---|
 | Footnotes link both ways and use small type | AS-IS |
 | Links are underlined; links to missing notes are dashed | AS-IS |
+| Links to theorems, equations, tables, figures and sources show them on hover | AS-IS (host) |
 | Quotations have a thin side rule and upright text | AS-IS |
 | Bibliography entries have a hanging indent | AS-IS when reading |
 | Diagrams render from text | AS-IS (host) |

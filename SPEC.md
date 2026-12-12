@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R20 are approved, R13 and R14 wait for T05, and R21 is a draft.  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R21 are approved, and R13 and R14 wait for T05.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -297,7 +297,7 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | R18 | A wide numbered equation does not make the note scroll sideways | T11 | Nothing | None; fixes a defect against §3.3 |
 | R19 | A paper opens with title, authors and abstract, in a clear hierarchy | T12 | D6, D7 | §4.2 and §5.1: `authors`, and `abstract` in paper notes |
 | R20 | Labels sit with their statements, and a proof visibly ends at the right | T13 | D8, D9 | §5.1: position of the typed mark |
-| R21 | The author can refer to theorems, equations and sources | T14 | Owner approval | None; documentation |
+| R21 | The author can refer to theorems, equations and sources | T14 | Nothing | None; documentation |
 
 **D1 and D2 are linked.** A narrower prose column makes equations scroll sooner, so line length is decided first.
 

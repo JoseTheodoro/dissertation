@@ -103,6 +103,27 @@ Para satisfação lógica, prefira `\vDash` e `\nvDash`. No Obsidian 1.15.1, `\m
 
 `04 - Research Notes/Scientific Stress Test.md`, no vault de exemplo, mostra tudo isso junto.
 
+### Citar e referenciar
+
+Dê um identificador ao que quer citar e crie um link para ele. Ao passar o mouse, o Obsidian mostra o teorema, a equação ou a fonte sem sair da frase. No Live Preview, segure `Cmd` (`Ctrl` no Windows e no Linux). Isso é nativo e depende do plugin **Page preview** ligado.
+
+| Para | No alvo | No texto |
+|---|---|---|
+| Teorema, algoritmo ou tabela | `^thm-1` em linha própria depois do bloco, com uma linha vazia antes e outra depois | `[Theorem 1](#^thm-1)` |
+| Equação | `\tag{1}` dentro dela e `^eq-1` depois, da mesma forma | `[(1)](#^eq-1)` |
+| Figura | `^fig-1` no fim da linha da imagem | `[Figure 1](#^fig-1)` |
+| Fonte, por autor | `^author-a` no fim da entrada em `References` | `([Author A, Year](References.md#^author-a))` |
+| Fonte, por número | O mesmo | `\[[1](References.md#^author-a), [2](References.md#^author-b)\]` |
+
+- Ajuste o caminho até `References.md` conforme a pasta da nota.
+- Nas citações por número, mantenha as barras antes dos colchetes externos. Sem elas, o link quebra no Live Preview.
+- Os identificadores aparecem no Live Preview e somem no Reading View.
+- Os números são texto seu. Se renumerar um teorema, corrija também os links.
+
+Para algoritmos com matemática, use uma lista numerada dentro de `algorithm`, porque blocos de código não mostram fórmulas. A numeração recomeça em cada nível.
+
+`04 - Research Notes/Layout Fixtures/Paper.md` tem exemplos prontos para copiar.
+
 ### Escrever com foco
 
 1. Deixe **Settings → Editor → Readable line length** ligado.

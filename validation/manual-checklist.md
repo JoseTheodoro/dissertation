@@ -90,6 +90,13 @@ In Reading View, with **Font size** at 17.
 2. The four proofs: the mark is at the right edge in the first three. The formula in **Proof sketch** stays in the text.
 3. In Live Preview, click a mark. The source of the proof opens. Edit, then undo.
 
+## T14
+
+1. `Paper`, section 1, Reading View: hover each link. The source, theorem, equation, algorithm or table appears.
+2. Click each one. It opens the target and highlights it.
+3. Repeat step 1 in Live Preview, holding Cmd.
+4. No `^name` is visible in Reading View.
+
 ## Real vault
 
 For the vault you write in. Back it up first. No step here needs to change existing notes.
