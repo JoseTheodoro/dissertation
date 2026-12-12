@@ -93,6 +93,8 @@ Notas sem essas classes continuam comuns. Há um exemplo de cada classe em `exam
 | `caption` | Legenda pequena, escrita logo abaixo da tabela ou figura |
 | `authors`, `abstract` | Só em artigos: autores centralizados, com a instituição no corpo do bloco, e resumo com recuo |
 
+Para fechar uma prova, digite `$\square$` depois da última palavra, e o tema o alinha à direita. Se ela termina numa equação em bloco, use `\tag*{$\square$}` dentro da equação.
+
 Escreva o título e o número de cada bloco. Os outros callouts do Obsidian mantêm cor e ícone.
 
 Equações em bloco (`$$`) e tabelas largas rolam dentro do próprio espaço. Fórmulas longas no meio do texto (`$`) quebram de linha nos operadores. Frações largas, raízes e parênteses grandes (`\left( … \right)`) não quebram e podem fazer a nota rolar para o lado, então use `$$` nesses casos.
