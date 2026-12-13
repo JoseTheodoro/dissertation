@@ -674,3 +674,13 @@ The 2px left in Reading View come from the larger title font of a part.
 Found on 2026-12-12, during T10. The scripts for T11, T12, T13 and T15 changed the text size through a setting that Obsidian ignores after its first start. Their checks at 12 and 24px really ran at 17px, so those results were not valid when recorded. The script for T09 was not kept, so its 24px result is also in doubt.
 
 All were repeated with the current theme, this time reading the rendered size in every view. The stress note, `Paper`, `References` and five other notes have no sideways scroll at 12, 17, 24 and 30px, in panes of 360 and 1396px, in both rendered views. The stress note also passes at 600px. **Result: PASS.**
+
+## Release 1.2.0
+
+- Date: 2026-12-12
+- Content: T08, T10 and T16
+
+| Check | Result | Evidence |
+|---|---|---|
+| Directory review of the branch | PASS | **Review branch** on `feat/t10-narrow-titles`, commit `27c3451`, run and reported by the owner |
+| Files since that review | PASS | `theme.css` is the same; `manifest.json` changed only its version |

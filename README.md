@@ -6,7 +6,7 @@ A quiet, monochrome Obsidian theme for writing dissertations and papers in Compu
 
 It is only CSS: no plugins, no build and nothing loaded from the internet. Your notes stay plain Markdown.
 
-Current release: [1.1.1](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.1), tested in a single environment (see [Compatibility](#compatibility)).
+Current release: [1.2.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.2.0), tested in a single environment (see [Compatibility](#compatibility)).
 
 ## Screenshots
 
