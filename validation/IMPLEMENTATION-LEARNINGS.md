@@ -38,6 +38,9 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 
 **1.5 The numeral responds to the pane, not the window.**
 - Validated decision: a container query on the callout gives 51px in panes up to 600px and 72px in wide ones, including splits.
+- Validated decision (T10, 2026-12-12): the title needs an ancestor as its container. It is the element that carries the note class: `.markdown-preview-view` in Reading View and `.markdown-source-view` in Live Preview. Both sit outside `.cm-editor`.
+- Observed fact: cursor, click, selection, typing, undo, scrolling and wide tables gave the same results with and without that container, in a chapter of 908 lines. Obsidian's own container queries for properties and Bases have nearer containers, so they did not change.
+- Technical limitation: hover previews, PDF export and a chapter embedded in an ordinary note have no such container, so their title keeps 2.12em.
 
 **1.6 Scientific blocks share one neutral base.** (lines 259–328) Three small variations sit on top: side rule, surface and caption.
 - Validated decision: all 16 block types are readable in both views and modes.
@@ -97,6 +100,8 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 
 **3.9 The first heading loses its top margin.**
 - Technical limitation: in Reading View, a top margin on the first H1 computes to 0. Padding works.
+- Technical limitation (T16, 2026-12-12): PDF export builds another DOM, `.print > .markdown-preview-view > div`, without `.markdown-preview-sizer` or the `.el-*` classes. Layout rules need a selector for it.
+- Observed fact: with `break-after: avoid` on H1, a long unbreakable block after the title left the first page empty.
 
 ## 4. Selectors and variables
 
@@ -195,7 +200,7 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 
 **7.4 Not tested**
 - App: other versions, Windows, Linux, mobile, real input methods (IME).
-- Surfaces: PDF export, print, Canvas, right-to-left text, high-contrast mode. A hover preview was seen once, by accident, and looked right.
+- Surfaces: print, Canvas, right-to-left text, high-contrast mode. A hover preview was seen once, by accident, and looked right.
 - The owner's real vault, with its plugins and snippets.
 - Captures without `source-sans` or `t04` in the name show the system font. Those from T01 and T02 also predate the T03 changes.
 

@@ -217,6 +217,26 @@ body {
   border-block-end: 1px solid var(--diss-border);
 }
 
+/* A title cannot query its own width, so the pane is the container. Only real
+   panes: PDF export and hover previews have no reading or source view. */
+.markdown-reading-view > :is(.dissertation-chapter, .dissertation-appendix),
+.markdown-source-view:is(.dissertation-chapter, .dissertation-appendix) {
+  container-type: inline-size;
+}
+
+/* Shrinks together with the numeral. The editor is wider by its margins. */
+@container (max-width: 33em) {
+  :is(.dissertation-chapter, .dissertation-appendix) > .markdown-preview-sizer > .el-h1 {
+    --h1-size: 1.7em;
+  }
+}
+
+@container (max-width: 35.5em) {
+  .is-live-preview:is(.dissertation-chapter, .dissertation-appendix) .cm-line.HyperMD-header-1 {
+    --h1-size: 1.7em;
+  }
+}
+
 .dissertation-part {
   --h1-size: 2.8em;
 }

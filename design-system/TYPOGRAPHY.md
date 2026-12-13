@@ -76,11 +76,11 @@ Body text begins here.
 - It is text typed by the author. `1`, `02`, `100`, `IV` and `A` all work.
 - Without a numeral, no space is reserved.
 - The title is the real heading, and the numeral stays out of the outline.
-- Below about 600px of pane width, the numeral shrinks to 51px. It follows the pane, not the window.
+- Below about 600px of pane width, the numeral shrinks to 51px and the title to 29px (1.7em). They follow the pane, not the window.
 
 **AS-IS (host):** the gap between numeral and title is 14px when reading and 28px when writing. The larger one comes from a visible blank source line. A new app needs one value.
 
-**TYP-H2 (TO-BE, approved 2026-12-06 as D5, T10, if the editor is not disturbed):** the title should also shrink in narrow panes. At 360px a long title fills six lines and [outweighs the numeral](../validation/screenshots/t02-paper-narrow-reading.png). *Test:* try an H1 ratio between 1.6 and 1.8 at 360px.
+**TYP-H2 (AS-IS, approved 2026-12-06 as D5, T10):** the title shrinks with the numeral in narrow panes. At 360px, the long-title fixture went [from five lines to four](../validation/screenshots/t10-titles-paper.png).
 
 **TYP-H3 (HYPOTHESIS):** weight 300 keeps the numeral quiet and readable in Source Sans 3. *Test:* compare 200, 300 and 400 in both modes.
 

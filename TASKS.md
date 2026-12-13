@@ -1,6 +1,6 @@
 # Dissertation — Vertical implementation plan
 
-**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). Release [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0) adds T09 and T11 to T14; [1.1.1](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.1) adds T15. T05 to T08 and T10 stay open. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
+**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). Release [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0) adds T09 and T11 to T14; [1.1.1](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.1) adds T15. T08, T10 and T16 are complete but not released. T05 to T07 stay open. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
 
 **Baseline:** SPEC v1.0. **Method:** tracer bullets; one task = one reviewable PR. Each task must leave an installable theme and a usable demo note. Run in order; no mandatory P1/P2 features.
 
@@ -53,7 +53,7 @@ Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-ve
 | [T07](tasks/T07-long-math.md) | Long inference rules readable in place | T05, D1, D2; T06 if D1 changes the width | Agent | 3–5h | AC14 | Waiting |
 | [T08](tasks/T08-appendix-part-numerals.md) | Large numerals in appendices and parts | D3 | Agent | 1–3h | AC15 | PASS |
 | [T09](tasks/T09-ownership-spacing.md) | Captions and titles that clearly belong to their content | D4 | Agent | 1–2h | AC16 | PASS |
-| [T10](tasks/T10-narrow-titles.md) | Balanced chapter openings in narrow panes | D5 | Agent | 1–3h | AC17 | Ready |
+| [T10](tasks/T10-narrow-titles.md) | Balanced chapter openings in narrow panes | D5 | Agent | 1–3h | AC17 | PASS |
 | [T11](tasks/T11-numbered-equations.md) | Numbered equations that stay in the column | Nothing | Agent | 1–2h | AC18 | PASS |
 | [T12](tasks/T12-paper-opening.md) | A paper with title, authors and abstract | D6, D7 | Agent | 2–3h | AC19 | PASS |
 | [T13](tasks/T13-proof-rhythm.md) | Theorems and proofs that are easier to scan | D8, D9 | Agent | 1–3h | AC20 | PASS |

@@ -385,7 +385,7 @@ Gaps in pixels, from box edges:
 | AC16 Live Preview | PASS | All gaps unchanged. Paper captures are identical; Graphite differs by 27 pixels, at most 4 of 255 levels |
 | K1 source | PASS | All notes identical to the originals after testing |
 | K2 editing | PASS | Accented text, undo, redo and selection in a caption, in Live Preview and Source Mode |
-| K3 width | PASS | No sideways note scroll in panes of 360 and 1396px, at 17 and 24px text, in both rendered views |
+| K3 width | PASS | No sideways note scroll in panes of 360 and 1396px, at 17 and 24px text, in both rendered views. See the [correction](#correction-text-sizes-in-t09-to-t15) |
 | K4 appearance | PASS | Captures below, in both views and modes |
 | K5 isolation | PASS | Ordinary title and embedded chapter unchanged. An embedded paper gets the new title gap, as expected |
 | K6 access | PASS | The wide table shows its focus ring in both modes, and the ring does not cover the caption. No color changed |
@@ -418,7 +418,7 @@ Sideways scroll of the note in Reading View:
 | AC18 nothing else moves | PASS | Every section of the stress note has the same position and height, to 0.1px |
 | K1 source | PASS | All notes identical to the originals after testing |
 | K2 editing | PASS | Accented text, undo, redo and selection inside the equation, in Live Preview and Source Mode. A click opens its source |
-| K3 width | PASS | Also at 24px text |
+| K3 width | PASS | Also at 24px text. See the [correction](#correction-text-sizes-in-t09-to-t15) |
 | K4 appearance | PASS | Captures below. Live Preview is pixel-identical in both modes |
 | K5 isolation | PASS, one difference | The fix applies to every note, as §3.3 requires. In Live Preview, an embedded note gets 12px more above a wide numbered equation, and 15px for its scrollbar. `Ordinary Note` was not opened; it has no math |
 | K6 access | PASS | Focus ring visible in both modes. No color changed |
@@ -456,7 +456,7 @@ The same session tried the ideas behind T12 to T14 in a temporary snippet. Those
 | AC19 Default | PASS | Names, institution and abstract are readable |
 | K1 source | PASS | All notes identical to the originals after testing |
 | K2 editing | PASS | One odd result came from the test itself; see below |
-| K3 width | PASS | `Paper` at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K3 width | PASS | `Paper` at 360 and 1396px, with 12, 17 and 24px text, in both rendered views. See the [correction](#correction-text-sizes-in-t09-to-t15) |
 | K4 appearance | PASS | Captures below |
 | K5 isolation | PASS | Seven other notes, the stress note included, have identical positions, sizes and colors in both rendered views |
 | K6 access | PASS | Contrast above. Focus rules did not change |
@@ -495,7 +495,7 @@ Gap between a label and its text, the same at 360 and 1396px:
 | AC20 fallback | PASS | With `data-latex` removed, the mark returns to the text |
 | K1 source | PASS | Notes identical to the originals after the checks in this table. See **Stray input** |
 | K2 editing | PASS | Accented text, undo, redo and selection in a proof, a label and a theorem, in Live Preview and Source Mode. Clicking the mark opens its source |
-| K3 width | PASS | Stress note at 360 and 1396px, with 12, 17 and 24px text, in both rendered views |
+| K3 width | PASS | Stress note at 360 and 1396px, with 12, 17 and 24px text, in both rendered views. See the [correction](#correction-text-sizes-in-t09-to-t15) |
 | K4 appearance | PASS | Captures below |
 | K5 isolation | PASS | Seven notes with no scientific block except captions have identical positions, sizes and colors. `Paper` changes as expected |
 | K6 access | PASS | No color or focus rule changed. A folded proof opens |
@@ -586,7 +586,7 @@ The review of 1.1.0 had no errors and four warnings:
 | Keyboard | PASS | Tab stops only at the same two wide equations, the arrow keys scroll them, and the focus ring shows in both modes |
 | Proof mark | PASS | 0px from the right edge in both rendered views. Without `data-latex` it stays inline |
 | K2 editing | PASS | Accented text, undo, redo and selection, in Live Preview and Source Mode |
-| K3 width | PASS | Stress note at 12, 17 and 24px text |
+| K3 width | PASS | Stress note at 12, 17 and 24px text. See the [correction](#correction-text-sizes-in-t09-to-t15) |
 | K7 fallback | PASS | Every proof mark shows in Default |
 | Note bytes | PASS | All notes identical after testing |
 | Directory review | PASS | The public page shows 1.1.1 as "Passed"; 1.1.0 was "Satisfactory" |
@@ -642,3 +642,35 @@ Screenshots, old then new for each page: `t16-paper-references-before-after.png`
 The 2px left in Reading View come from the larger title font of a part.
 
 **Known limit.** The smaller space applies after any callout right above a part title, not only a numeral, because CSS cannot tell them apart there without `:has()`, which the directory review flags.
+
+## T10: chapter titles in narrow panes
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus a chapter of 908 lines. Isolated instance, offline
+
+| Check | Result | Evidence |
+|---|---|---|
+| Starting point | Confirmed | In Source Sans 3, the long title filled five lines at 36px and still outweighed the 51px numeral |
+| Editor risk | PASS | Same results before and after, at 360 and 1396px: click position, selection, accented typing, undo, redo, 30 lines of arrow keys, scrolling to the end, and width of wide tables |
+| AC17 narrow | PASS | Title 28.9px (1.7em) in four lines, numeral 51px, in both views. Appendix too |
+| AC17 split | PASS | One window, panes of 1008 and 432px: 36 and 28.9px |
+| AC17 switch | PASS | Title and numeral change at the same width in Reading View, and within 16px in Live Preview, at 12, 17, 24 and 30px text |
+| AC17 wide | PASS | 36px at 1396px |
+| AC17 text sizes | PASS | No overlap at 12, 17, 24 and 30px |
+| K1 | PASS | All notes identical after testing |
+| K2 | PASS | Also typed in the title itself, in Live Preview and Source Mode |
+| K3 | PASS | 8 notes, 4 text sizes, panes of 360 and 1396px, both views: 128 views with no sideways scroll |
+| K4 | PASS | `t10-titles-{paper,graphite}.png`, `t10-split.png`. In the Paper file, the old version comes before each narrow capture |
+| K5 | PASS | Paper, part and bibliography titles unchanged. A chapter embedded in an ordinary note keeps 36px |
+| K6 | PASS | No color or focus rule changed |
+| K7 | PASS | Numeral and title are readable in Default |
+| PDF | PASS | The five pages of the stress note are identical to those of T16 |
+
+**Known limits.** Source Mode keeps 36px, because the numeral is plain text there. Hover previews and embedded chapters also keep it.
+
+## Correction: text sizes in T09 to T15
+
+Found on 2026-12-12, during T10. The scripts for T11, T12, T13 and T15 changed the text size through a setting that Obsidian ignores after its first start. Their checks at 12 and 24px really ran at 17px, so those results were not valid when recorded. The script for T09 was not kept, so its 24px result is also in doubt.
+
+All were repeated with the current theme, this time reading the rendered size in every view. The stress note, `Paper`, `References` and five other notes have no sideways scroll at 12, 17, 24 and 30px, in panes of 360 and 1396px, in both rendered views. The stress note also passes at 600px. **Result: PASS.**

@@ -102,7 +102,7 @@ Text: WCAG 2.2 AA contrast ≥ 4.5:1 normal, ≥ 3:1 large; meaningful non-text 
 | Code | `"JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace` | 0.88em / 400 |
 | Math | native MathJax | native math glyphs, do not force sans-serif |
 | Chapter numeral | manuscript stack | 4.24em (~72px at 17px) / 300 |
-| H1 | manuscript stack | 2.12em (~36px) / 600 |
+| H1 | manuscript stack | 2.12em (~36px) / 600. In chapters and appendices, 1.7em (~29px) in panes below about 600px |
 | H2 | manuscript stack | 1.47em (~25px) / 600 |
 | H3 | manuscript stack | 1.18em (~20px) / 600 |
 | H4 | manuscript stack | 1em (~17px) / 600 |
