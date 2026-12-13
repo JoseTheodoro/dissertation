@@ -164,7 +164,8 @@ body {
 }
 
 /* Document layouts
-   Child selectors in Reading View keep embedded notes out of the layout. */
+   Child selectors in Reading View keep embedded notes out of the layout.
+   PDF export has no .markdown-preview-sizer, so it needs selectors of its own. */
 
 .dissertation-wide {
   --file-line-width: 100%;
@@ -204,7 +205,8 @@ body {
   }
 }
 
-:is(.dissertation-chapter, .dissertation-appendix) > .markdown-preview-sizer > .el-h1 > h1 {
+:is(.dissertation-chapter, .dissertation-appendix) > .markdown-preview-sizer > .el-h1 > h1,
+.print > :is(.dissertation-chapter, .dissertation-appendix) > div > h1 {
   margin-block-end: 1.65rem;
   padding-block-end: 0.35em;
   border-block-end: 1px solid var(--diss-border);
@@ -229,11 +231,13 @@ body {
   --h1-size: 1.47em;
 }
 
-:is(.dissertation-paper, .dissertation-bibliography) > .markdown-preview-sizer > .el-h1 > h1 {
+:is(.dissertation-paper, .dissertation-bibliography) > .markdown-preview-sizer > .el-h1 > h1,
+.print > :is(.dissertation-paper, .dissertation-bibliography) > div > h1 {
   margin-block-end: 1.65rem;
 }
 
-:is(.dissertation-cover, .dissertation-part) > .markdown-preview-sizer > .el-h1 > h1 {
+:is(.dissertation-cover, .dissertation-part) > .markdown-preview-sizer > .el-h1 > h1,
+.print > :is(.dissertation-cover, .dissertation-part) > div > h1 {
   /* Obsidian removes the top margin of the first heading. */
   margin-block-end: 2rem;
   padding-block-start: 4rem;
@@ -246,7 +250,9 @@ body {
 :is(.dissertation-cover, .dissertation-dedication) > .markdown-preview-sizer > [class^="el-"],
 .is-live-preview:is(.dissertation-cover, .dissertation-dedication) .cm-line,
 .dissertation-paper > .markdown-preview-sizer > .el-h1,
-.is-live-preview.dissertation-paper .cm-line.HyperMD-header-1 {
+.is-live-preview.dissertation-paper .cm-line.HyperMD-header-1,
+.print > :is(.dissertation-cover, .dissertation-dedication) > div,
+.print > .dissertation-paper > div > h1 {
   text-align: center;
 }
 
@@ -255,7 +261,8 @@ body {
   --p-spacing: 0.5rem;
 }
 
-.dissertation-bibliography > .markdown-preview-sizer > .el-p > p {
+.dissertation-bibliography > .markdown-preview-sizer > .el-p > p,
+.print > .dissertation-bibliography > div > p {
   padding-inline-start: 1.5em;
 
   /* Pulls the first line back, for a hanging indent. */
@@ -311,7 +318,8 @@ body {
 }
 
 /* Obsidian widens the gap above a heading after every block except callouts. */
-.markdown-preview-sizer > .el-div + div > :is(h2, h3, h4, h5, h6) {
+.markdown-preview-sizer > .el-div + div > :is(h2, h3, h4, h5, h6),
+.print > .markdown-preview-view > div + div > :is(h2, h3, h4, h5, h6) {
   margin-block-start: var(--heading-spacing);
 }
 
@@ -436,5 +444,41 @@ body {
 
   > .MathJax[width="full"] {
     padding-inline: 0;
+  }
+}
+
+/* PDF export: Obsidian switches to the light mode by itself. */
+
+@media print {
+  .theme-light {
+    --diss-ink: #000000;
+  }
+
+  /* Not h1: a very long block after it would leave the first page empty. */
+  .print :is(h2, h3, h4, h5, h6, .callout-title) {
+    break-after: avoid;
+  }
+
+  .print :is(.callout, .math-block, tr, img) {
+    break-inside: avoid;
+  }
+
+  /* Tables of up to 12 rows stay whole. Longer ones keep their last rows together. */
+  .print tbody > tr:first-child:nth-last-child(-n + 12) ~ tr,
+  .print tbody > tr:nth-last-child(-n + 2) {
+    break-before: avoid;
+  }
+
+  /* These often run long, so they may continue on the next page. */
+  .print .callout:is([data-callout="proof"], [data-callout="example"], [data-callout="remark"]) {
+    break-inside: auto;
+  }
+
+  .print .callout[data-callout="caption"] {
+    break-before: avoid;
+  }
+
+  .print .callout-fold {
+    display: none;
   }
 }

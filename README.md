@@ -137,6 +137,14 @@ For algorithms with math, use a numbered list inside `algorithm`, because code b
 
 `04 - Research Notes/Layout Fixtures/Paper.md` has examples ready to copy.
 
+### Export to PDF
+
+Run the command **Export to PDF**. The PDF keeps the layout of the note, on a white page, even if you write in Graphite. Headings, labels and captions stay with their text.
+
+- Turn off **Include file name as title**, because the note already has its title.
+- If a wide table or equation is cut, turn on **Landscape** or lower **Downscale percent**.
+- Obsidian exports one note at a time, without page numbers.
+
 ### Focus on writing
 
 1. Keep **Settings → Editor → Readable line length** on.

@@ -592,3 +592,27 @@ The review of 1.1.0 had no errors and four warnings:
 | Directory review | PASS | The public page shows 1.1.1 as "Passed"; 1.1.0 was "Satisfactory" |
 
 Screenshot: `t15-focus.png` (Paper, then Graphite).
+
+## T16: PDF export
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus temporary notes with many page breaks. Isolated instance, offline
+- Method: Obsidian's own PDF export, started by a script without the save dialog. Pages were viewed as images, and their text was checked by a script
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC22 layouts | PASS | Title page, dedication, chapter, appendix, part, paper and references, at A4 |
+| AC22 breaks | PASS | 14 PDFs, 48 pages: no section heading or label ends a page, and no caption starts one. Also at Letter, for the long note |
+| AC22 long blocks | PASS | A table of 55 rows, a proof of two pages, and an example and an algorithm of 60 steps: no empty page |
+| AC22 wide content | PASS | In Landscape at 95%, the 12-column table and both long equations are complete. In portrait at 100% they are still cut, with a visible scrollbar |
+| AC22 Graphite | PASS | White page, black text |
+| AC22 screen | PASS | Stress note: same position and size for every block, in both rendered views, at 360 and 1396px |
+| Note bytes | PASS | All notes identical after testing |
+| Printing on paper, A3, A5, Legal, mobile export | NOT RUN | |
+
+Earlier versions were replaced. Keeping every table whole left the first page empty when a long table followed the title. Hiding the scrollbar cut long equations without any sign.
+
+**Known limits.** If an algorithm longer than a page comes right after the title, the title stays alone on the first page. A section heading right below another has a little more space than on screen.
+
+Screenshots, old then new for each page: `t16-paper-references-before-after.png` and `t16-breaks-before-after.png`.

@@ -22,7 +22,7 @@ Total planning range: 10–18 hours of active engineering for personal use. Assu
 
 ## Deferred backlog (not part of v1.0 P0)
 
-P1: single-note print/review styles, optional Style Settings, additional actual OS/mobile verification. P2: separate export pipeline (Pandoc + LaTeX) with validated academic submission profiles. No plugin or compiler as part of this work.
+P1: optional Style Settings, additional actual OS/mobile verification. P2: separate export pipeline (Pandoc + LaTeX) with validated academic submission profiles. No plugin or compiler as part of this work.
 
 ## Open after v1.0
 
@@ -59,6 +59,7 @@ Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-ve
 | [T13](tasks/T13-proof-rhythm.md) | Theorems and proofs that are easier to scan | D8, D9 | Agent | 1–3h | AC20 | PASS |
 | [T14](tasks/T14-reference-guide.md) | Working references to theorems, equations and sources | Nothing | Agent | 1–2h | AC21 | PASS |
 | T15 | No warnings in the directory review, with the same look | Nothing | Agent | 1–2h | [Results](validation/results.md#t15-warnings-from-the-directory-review) | PASS |
+| [T16](tasks/T16-pdf-export.md) | A PDF that can be sent as it is | Nothing | Agent | 3–5h | AC22 | PASS |
 
 - T08 to T14 do not depend on T05 or on each other. T12 to T14 are for papers.
 - An agent cannot run T05 and must not start a waiting task until its decision is recorded in SPEC §10.4.

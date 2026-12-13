@@ -1,7 +1,7 @@
 # Dissertation — Product & Technical Specification
 
 **Version:** 1.0.0 (specification)  
-**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R21 are approved, and R13 and R14 wait for T05.  
+**Status:** §§1–9 are the v1.0 contract, implemented and released. §10 covers v1.1: R15 to R22 are approved, and R13 and R14 wait for T05.  
 **Product:** Dissertation, an Obsidian theme and optional starter vault  
 **Tagline:** The interface should be silent. The ideas should speak.
 
@@ -299,6 +299,7 @@ Every task that changes `theme.css` repeats these checks in a disposable vault, 
 | R19 | A paper opens with title, authors and abstract, in a clear hierarchy | T12 | D6, D7 | §4.2 and §5.1: `authors`, and `abstract` in paper notes |
 | R20 | Labels sit with their statements, and a proof visibly ends at the right | T13 | D8, D9 | §5.1: position of the typed mark |
 | R21 | The author can refer to theorems, equations and sources | T14 | Nothing | None; documentation |
+| R22 | A chapter or paper exports to a PDF that can be sent as it is | T16 | Nothing | §1: R09 moves from P1 to done for PDF export |
 
 **D1 and D2 are linked.** A narrower prose column makes equations scroll sooner, so line length is decided first.
 
@@ -332,9 +333,10 @@ A "no" closes the task without code. That is a valid result.
 | AC19 | T12 | Authors and abstract have no box or icon in paper notes, and title, sections and body are clearly different sizes |
 | AC20 | T13 | Labels are closer to their text than paragraphs are to each other, and the typed mark is flush right in both rendered views |
 | AC21 | T14 | Every documented reference opens its target and shows it on hover |
+| AC22 | T16 | In the exported PDF, note layouts are kept, headings and labels stay with their text, and no page is empty. The screen does not change |
 
 K1–K7 also apply to AC13–AC20. Each task lists its exact steps.
 
 ### 10.6 Not in v1.1
 
-Everything out of scope in §1.1, the native app, print styles (R09), Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. Release `1.1.0`, requested by the owner on 2026-12-12, has R16 and R18 to R21. R12 to R15 and R17 stay open.
+Everything out of scope in §1.1, the native app, page numbers and running headers in PDF, Style Settings (R10) and export (R11). Wide inline math stays a documented limit: use `$$`. Release `1.1.0`, requested by the owner on 2026-12-12, has R16 and R18 to R21. R12 to R15 and R17 stay open.
