@@ -1,6 +1,6 @@
 # Dissertation — Vertical implementation plan
 
-**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). Release [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0) adds T09 and T11 to T14; T05 to T08 and T10 stay open. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
+**Status:** v1.0 (T01 to T04) is complete and [released on GitHub](https://github.com/JoseTheodoro/dissertation/releases/tag/1.0.0). Release [1.1.0](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.0) adds T09 and T11 to T14; [1.1.1](https://github.com/JoseTheodoro/dissertation/releases/tag/1.1.1) adds T15. T05 to T08 and T10 stay open. See the [retrospective](docs/V1.0-RETROSPECTIVE.md).
 
 **Baseline:** SPEC v1.0. **Method:** tracer bullets; one task = one reviewable PR. Each task must leave an installable theme and a usable demo note. Run in order; no mandatory P1/P2 features.
 
