@@ -561,4 +561,4 @@ On the same day, the co-author lines were removed from all commit messages, so c
 Captured on 2026-12-12 from release 1.1.0, in the same setup, in Reading View. The text comes from three demo notes that exist only in the disposable vault.
 
 - `screenshots/*.png`: 1200×800, reduced from captures at twice the size. The status bar is cropped out.
-- `screenshot.png`: 512×288, the size Obsidian recommends. It joins two captures of the same note, Paper on the left and Graphite on the right.
+- `screenshot.png`: 1024×576, twice the size Obsidian recommends (512×288), so it stays sharp. It joins two captures of the same note, Paper on the left and Graphite on the right. The theme page crops the cover to about 3:2, so the side margins are wide. The first version, at 512×288, lost the numeral and the start of each line.
