@@ -589,6 +589,6 @@ The review of 1.1.0 had no errors and four warnings:
 | K3 width | PASS | Stress note at 12, 17 and 24px text |
 | K7 fallback | PASS | Every proof mark shows in Default |
 | Note bytes | PASS | All notes identical after testing |
-| Directory review | NOT RUN | Needs **Review branch** on the theme's page, by the owner |
+| Directory review | PASS | The public page shows 1.1.1 as "Passed"; 1.1.0 was "Satisfactory" |
 
 Screenshot: `t15-focus.png` (Paper, then Graphite).
