@@ -122,7 +122,7 @@ Tables without a label column hold observed facts. Line numbers refer to [`theme
 | `--toggle-thumb-color` | Always white, so it vanished on the light Graphite accent |
 | `.el-div` | Holds callouts and display math. The comment on line 290 mentions only callouts |
 | `[class^="el-"]` | Works only while `el-` is the first class on the section |
-| `.HyperMD-*`, `.cm-*`, `.el-*`, `mjx-container` | Internal names, seen in 1.15.1 only |
+| `.HyperMD-*`, `.cm-*`, `.el-*`, `.MathJax` | Internal names, seen in 1.15.1 only |
 
 - Hypothesis: the internal names are the most likely to break in an app update. No other version was tested.
 

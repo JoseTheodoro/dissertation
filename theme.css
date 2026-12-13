@@ -100,7 +100,7 @@ textarea {
 
 /* Obsidian resets :focus outlines and restores none for links or scrollable blocks. */
 a:focus-visible,
-.markdown-rendered :is(pre, .math-block, mjx-container, .el-table, .callout-content):focus-visible {
+.markdown-rendered :is(pre, .math-block, .MathJax, .el-table, .callout-content):focus-visible {
   outline: 2px solid var(--diss-focus-ring);
   outline-offset: 2px;
 }
@@ -257,7 +257,12 @@ body {
 
 .dissertation-bibliography > .markdown-preview-sizer > .el-p > p {
   padding-inline-start: 1.5em;
-  text-indent: -1.5em;
+
+  /* Pulls the first line back, for a hanging indent. */
+  &::before {
+    content: "";
+    margin-inline-start: -1.5em;
+  }
 }
 
 /* Scientific blocks */
@@ -298,9 +303,11 @@ body {
   }
 }
 
-/* The author types the mark. If MathJax drops data-latex, it stays inline. */
-.callout[data-callout="proof"] > .callout-content > p:last-child > .math-inline:last-child:has(> mjx-container > mjx-math[data-latex="\\square"]) {
+/* The author types the mark. If MathJax drops data-latex, it stays inline.
+   The margins place it on the baseline and fill one line. */
+.callout[data-callout="proof"] > .callout-content > p:last-child > .math-inline:last-child > .MathJax > [data-latex="\\square"] {
   float: inline-end;
+  margin-block: 0.37em 0.476em;
 }
 
 /* Obsidian widens the gap above a heading after every block except callouts. */
@@ -413,22 +420,21 @@ body {
 }
 
 /* Live Preview already scrolls long equations. In Reading View they would
-   make the whole note scroll sideways. */
-.markdown-preview-view .math-block > mjx-container {
-  overflow: auto hidden;
-  padding-block: 0.25em;
-}
-
-/* MathJax gives a numbered equation an inline minimum width, so it cannot
-   scroll by itself. Its parent does. */
-.markdown-preview-view .math-block:has(> mjx-container[width="full"]) {
-  display: block;
+   make the whole note scroll sideways. A numbered equation has an inline
+   minimum width and cannot scroll by itself, so the block around it does. */
+.markdown-preview-view .math-block {
+  display: flex;
   margin-block: 0.7em;
   overflow: auto hidden;
 
-  > mjx-container {
+  > .MathJax {
+    flex: 1 0 auto;
     margin-block: 0;
-    padding-inline: 0;
+    padding-block: 0.25em;
     overflow: clip;
+  }
+
+  > .MathJax[width="full"] {
+    padding-inline: 0;
   }
 }

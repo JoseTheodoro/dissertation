@@ -57,6 +57,7 @@ Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-ve
 | [T12](tasks/T12-paper-opening.md) | A paper with title, authors and abstract | D6, D7 | Agent | 2–3h | AC19 | PASS |
 | [T13](tasks/T13-proof-rhythm.md) | Theorems and proofs that are easier to scan | D8, D9 | Agent | 1–3h | AC20 | PASS |
 | [T14](tasks/T14-reference-guide.md) | Working references to theorems, equations and sources | Nothing | Agent | 1–2h | AC21 | PASS |
+| T15 | No warnings in the directory review, with the same look | Nothing | Agent | 1–2h | [Results](validation/results.md#t15-warnings-from-the-directory-review) | Waiting for the review |
 
 - T08 to T14 do not depend on T05 or on each other. T12 to T14 are for papers.
 - An agent cannot run T05 and must not start a waiting task until its decision is recorded in SPEC §10.4.

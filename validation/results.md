@@ -562,3 +562,33 @@ Captured on 2026-12-12 from release 1.1.0, in the same setup, in Reading View. T
 
 - `screenshots/*.png`: 1200×800, reduced from captures at twice the size. The status bar is cropped out.
 - `screenshot.png`: 1024×576, twice the size Obsidian recommends (512×288), so it stays sharp. It joins two captures of the same note, Paper on the left and Graphite on the right. The theme page crops the cover to about 3:2, so the side margins are wide. The first version, at 512×288, lost the numeral and the start of each line.
+
+## T15: warnings from the directory review
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`, plus four temporary notes. Isolated instance, offline
+- Change: `theme.css` only. The look should stay the same
+
+The review of 1.1.0 had no errors and four warnings:
+
+| Warning | Change |
+|---|---|
+| `:has` (2 places) | The proof mark floats by itself, and every display equation in Reading View scrolls in its block |
+| `mjx-container`, `mjx-math` | The class `.MathJax` and the attribute `data-latex`, on the same elements |
+| `text-indent` | An empty `::before` with a negative margin |
+
+| Check | Result | Evidence |
+|---|---|---|
+| Layout | PASS | 31 notes, in both rendered views, at 360 and 1396px, compared before and after. Text, blocks, tables and the mark have the same position and size, to 0.1px. Only inner MathJax boxes differ |
+| Captures | PASS | Remaining differences are the tab title and text smoothing. One old capture, `03 Related Work`, came out corrupted; its measurements match |
+| Wide equations | PASS | At both widths the note does not scroll sideways, the equation scrolls to its end, and no vertical bar appears |
+| Keyboard | PASS | Tab stops only at the same two wide equations, the arrow keys scroll them, and the focus ring shows in both modes |
+| Proof mark | PASS | 0px from the right edge in both rendered views. Without `data-latex` it stays inline |
+| K2 editing | PASS | Accented text, undo, redo and selection, in Live Preview and Source Mode |
+| K3 width | PASS | Stress note at 12, 17 and 24px text |
+| K7 fallback | PASS | Every proof mark shows in Default |
+| Note bytes | PASS | All notes identical after testing |
+| Directory review | NOT RUN | Needs **Review branch** on the theme's page, by the owner |
+
+Screenshot: `t15-focus.png` (Paper, then Graphite).
