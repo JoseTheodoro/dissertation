@@ -51,7 +51,7 @@ Requirements, decisions and acceptance criteria are in [SPEC §10](SPEC.md#10-ve
 | [T05](tasks/T05-writing-baseline.md) | A theme proven in real writing, with friction recorded | Nothing | Owner | Normal writing time | AC12 | Started 2026-12-06 |
 | [T06](tasks/T06-prose-measure.md) | A comfortable line length | T05, D1 | Agent | 1h | AC13 | Waiting |
 | [T07](tasks/T07-long-math.md) | Long inference rules readable in place | T05, D1, D2; T06 if D1 changes the width | Agent | 3–5h | AC14 | Waiting |
-| [T08](tasks/T08-appendix-part-numerals.md) | Large numerals in appendices and parts | D3 | Agent | 1–3h | AC15 | Ready |
+| [T08](tasks/T08-appendix-part-numerals.md) | Large numerals in appendices and parts | D3 | Agent | 1–3h | AC15 | PASS |
 | [T09](tasks/T09-ownership-spacing.md) | Captions and titles that clearly belong to their content | D4 | Agent | 1–2h | AC16 | PASS |
 | [T10](tasks/T10-narrow-titles.md) | Balanced chapter openings in narrow panes | D5 | Agent | 1–3h | AC17 | Ready |
 | [T11](tasks/T11-numbered-equations.md) | Numbered equations that stay in the column | Nothing | Agent | 1–2h | AC18 | PASS |

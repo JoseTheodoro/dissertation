@@ -75,8 +75,8 @@ You type the numeral yourself. It can be `1`, `100`, `IV` or `A`, and nothing is
 | Class | Effect |
 |---|---|
 | `dissertation-chapter` | Large numeral on the right, and a title with a line below |
-| `dissertation-appendix` | Title styled like a chapter. To show a numeral too, add `dissertation-chapter` |
-| `dissertation-part` | Larger title with more space |
+| `dissertation-appendix` | Same as a chapter, with a numeral such as `A` |
+| `dissertation-part` | Larger title with more space. The numeral, such as `I`, is optional |
 | `dissertation-cover` | Centered title page |
 | `dissertation-abstract` | Smaller title |
 | `dissertation-acknowledgments` | Normal prose |

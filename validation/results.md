@@ -616,3 +616,29 @@ Earlier versions were replaced. Keeping every table whole left the first page em
 **Known limits.** If an algorithm longer than a page comes right after the title, the title stays alone on the first page. A section heading right below another has a little more space than on screen.
 
 Screenshots, old then new for each page: `t16-paper-references-before-after.png` and `t16-breaks-before-after.png`.
+
+## T08: numerals for appendices and parts
+
+- Date: 2026-12-12
+- App: Obsidian 1.15.1, macOS 27.2.1, Source Sans 3 at 17px
+- Vault: disposable copy of `example-vault/`. Isolated instance, offline
+
+| Check | Result | Evidence |
+|---|---|---|
+| AC15 numeral | PASS | `A` and `I` with only their own class: 72.1px in a 1396px pane and 51px in a 360px pane, weight 300, aligned to the right edge, in both views |
+| AC15 both classes | PASS | Chapter plus appendix: same sizes and positions as before, in 4 views |
+| AC15 no numeral | PASS | Plain appendix and `Part I`: same sizes and positions as before, in 4 views |
+| AC15 gap in a part | PASS | Live Preview: 41.6px, as in a chapter. Reading View: 6.6px, against 8.6px in a chapter. Before the fix it was 96 and 74.6px |
+| AC15 Outline and click | PASS | Headings list only the title. Clicking the numeral opens its source, and the title keeps its spacing |
+| K1 | PASS | The theme changed no note. Only the extra class in `Appendix A` was removed by hand |
+| K2 | PASS | Accented typing, undo, redo and selection in numeral and title, in Live Preview and Source Mode |
+| K3 | PASS | No sideways scroll at 360 and 1396px in either view, stress note included |
+| K4 | PASS | `t08-numerals-paper.png`, `t08-numerals-graphite.png` |
+| K5 | PASS | In an ordinary note the callout stays at 17px. An embedded part shows its numeral, as an embedded chapter does |
+| K6 | PASS | No color or focus rule changed |
+| K7 | PASS | Numeral and title are readable in Default |
+| PDF | PASS | Appendix and part exported at A4, with the same opening as on screen |
+
+The 2px left in Reading View come from the larger title font of a part.
+
+**Known limit.** The smaller space applies after any callout right above a part title, not only a numeral, because CSS cannot tell them apart there without `:has()`, which the directory review flags.

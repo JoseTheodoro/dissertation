@@ -44,8 +44,8 @@ cssclasses:
 | Chapter | `dissertation-chapter` | Numeral, title, rule | AS-IS |
 | Wide | `dissertation-wide` | Full pane width, combines with other kinds | AS-IS |
 | Ordinary note | none | No manuscript styling | AS-IS |
-| Appendix | `dissertation-appendix` | Chapter-like title | AS-IS |
-| Part | `dissertation-part` | Larger title and spacing | AS-IS |
+| Appendix | `dissertation-appendix` | Chapter-like title, optional numeral | AS-IS |
+| Part | `dissertation-part` | Larger title and spacing, optional numeral | AS-IS |
 | Cover | `dissertation-cover` | Centered title and authored details | AS-IS |
 | Abstract | `dissertation-abstract` | Quiet title | AS-IS |
 | Acknowledgments | `dissertation-acknowledgments` | Standard prose | AS-IS; needs no rule of its own |
@@ -53,9 +53,9 @@ cssclasses:
 | Bibliography | `dissertation-bibliography` | Compact entries, hanging indent when reading | AS-IS |
 | Paper | `dissertation-paper` | Article in one column, with authors and abstract | AS-IS |
 
-Each kind has a sample note in `example-vault/`. The appendix sample also uses the chapter kind.
+Each kind has a sample note in `example-vault/`.
 
-**MAN-H1 (TO-BE, approved 2026-12-06 as D3):** appendices and parts get a numeral from their own kind. Today an appendix must also be marked as a chapter, because SPEC §4.1 limits the numeral to chapters. *Task:* [T08](../tasks/T08-appendix-part-numerals.md).
+**MAN-H1 (AS-IS, approved 2026-12-06 as D3):** appendices and parts show a numeral with only their own kind. Notes marked as both chapter and appendix look the same as before. *Task:* [T08](../tasks/T08-appendix-part-numerals.md).
 
 ## Scientific blocks
 

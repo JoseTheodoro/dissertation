@@ -1,6 +1,5 @@
 ---
 cssclasses:
-  - dissertation-chapter
   - dissertation-appendix
 ---
 

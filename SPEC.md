@@ -144,7 +144,7 @@ A formal system provides a framework for explicit reasoning.
 > and $R$ is a set of inference rules.
 ```
 
-Large chapter numeral is the explicit title of a native custom callout, not derived from YAML `chapter` or CSS `attr()` on frontmatter. It must be editable in Live Preview/Source and meaningful without the theme. No duplicated generated number. Within chapter-class notes only, render the callout as a right-aligned unboxed numeral, remove its decorative icon and avoid reserving empty body space. Native editing affordances must remain functional. Place H1 underneath with a single subtle separator; generous spacing before chapter title, ordinary H2/H3 rhythm. No fixed height or absolute positioning over content. Chapter numeral `02` is an example; accept `1`, `12`, `100`, `IV`, `A` and long title wrapping. Outline includes the real H1. Use native Settings → Appearance → Show inline title OFF in example instructions if duplicate filename title is distracting; never hide every inline title globally. A note with no numeral must have no empty header. If an installed version does not support the chosen title-only callout in a mode, keep the literal numeral readable and report the limitation; do not fabricate parity or introduce JS. Verify feasibility early in T02; fallback may use a real Markdown heading/paragraph only after owner approves a change to this contract.
+Large chapter numeral is the explicit title of a native custom callout, not derived from YAML `chapter` or CSS `attr()` on frontmatter. It must be editable in Live Preview/Source and meaningful without the theme. No duplicated generated number. Within chapter, appendix and part notes only, render the callout as a right-aligned unboxed numeral, remove its decorative icon and avoid reserving empty body space. Native editing affordances must remain functional. Place H1 underneath with a single subtle separator; generous spacing before chapter title, ordinary H2/H3 rhythm. No fixed height or absolute positioning over content. Chapter numeral `02` is an example; accept `1`, `12`, `100`, `IV`, `A` and long title wrapping. Outline includes the real H1. Use native Settings → Appearance → Show inline title OFF in example instructions if duplicate filename title is distracting; never hide every inline title globally. A note with no numeral must have no empty header. If an installed version does not support the chosen title-only callout in a mode, keep the literal numeral readable and report the limitation; do not fabricate parity or introduce JS. Verify feasibility early in T02; fallback may use a real Markdown heading/paragraph only after owner approves a change to this contract.
 
 ### 4.2 Document classes
 
@@ -155,9 +155,9 @@ Large chapter numeral is the explicit title of a native custom callout, not deri
 | `dissertation-abstract` | Quiet single-column heading and body; no artificial page height |
 | `dissertation-acknowledgments` | Standard editorial prose |
 | `dissertation-dedication` | Restrained centered prose when class applied |
-| `dissertation-part` | Larger heading/spacing, optional explicitly authored Roman numeral |
+| `dissertation-part` | Larger heading/spacing, optional explicitly authored Roman numeral, shown like a chapter's (§4.1) |
 | `dissertation-bibliography` | Compact bibliography; hanging indent for ordinary bibliography paragraphs when safely scoped |
-| `dissertation-appendix` | Chapter-like headings, manual appendix identifiers |
+| `dissertation-appendix` | Chapter-like headings, manual appendix identifiers, optional numeral (§4.1) |
 | `dissertation-paper` | Editorial article presentation, one column. Centered title at 1.76em, H2 at 1.25em, H3 at 1.08em; `authors` and `abstract` blocks (§5.1) |
 | `dissertation-wide` | Expanded content column, may be combined with another class |
 
@@ -176,7 +176,7 @@ Use Obsidian custom callouts and scope selectors to `data-callout` values observ
 | `hypothesis`, `research-question`, `limitation`, `contribution` | Neutral typographic label with modest emphasis |
 | `example`, `remark`, `algorithm` | Subtle surface or divider, consistent rhythm |
 | `caption` | Small, muted, unboxed authored caption; scoped to exact identifier |
-| `chapter-number` | Special layout only in chapter-class notes (see §4) |
+| `chapter-number` | Special layout only in chapter, appendix and part notes (see §4) |
 | `authors`, `abstract` | Special layout only in paper-class notes: centered names with muted affiliation, and a slightly indented abstract. Elsewhere they stay native |
 
 ```markdown

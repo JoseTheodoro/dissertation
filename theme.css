@@ -171,7 +171,7 @@ body {
   --file-line-width: 100%;
 }
 
-.dissertation-chapter .callout[data-callout="chapter-number"] {
+:is(.dissertation-chapter, .dissertation-appendix, .dissertation-part) .callout[data-callout="chapter-number"] {
   --callout-title-color: var(--diss-chapter-number);
   --callout-title-size: 4.24em;
   --callout-title-weight: 300;
@@ -181,17 +181,17 @@ body {
   background: none;
 }
 
-.dissertation-chapter .callout[data-callout="chapter-number"] > .callout-title {
+:is(.dissertation-chapter, .dissertation-appendix, .dissertation-part) .callout[data-callout="chapter-number"] > .callout-title {
   /* Obsidian on macOS renders weight 300 of the variable Source Sans 3 as 200. */
   font-variation-settings: "wght" 300;
   line-height: 1;
 }
 
-.dissertation-chapter .callout[data-callout="chapter-number"] .callout-icon {
+:is(.dissertation-chapter, .dissertation-appendix, .dissertation-part) .callout[data-callout="chapter-number"] .callout-icon {
   display: none;
 }
 
-.dissertation-chapter .callout[data-callout="chapter-number"] .callout-title-inner {
+:is(.dissertation-chapter, .dissertation-appendix, .dissertation-part) .callout[data-callout="chapter-number"] .callout-title-inner {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -200,7 +200,7 @@ body {
 
 /* Matches a pane of about 600px at the default 17px. */
 @container (max-width: 33em) {
-  .dissertation-chapter .callout[data-callout="chapter-number"] > .callout-title {
+  :is(.dissertation-chapter, .dissertation-appendix, .dissertation-part) .callout[data-callout="chapter-number"] > .callout-title {
     --callout-title-size: 3em;
   }
 }
@@ -245,6 +245,18 @@ body {
 
 .is-live-preview:is(.dissertation-cover, .dissertation-part) .cm-line.HyperMD-header-1 {
   padding-block: 4rem 1rem;
+}
+
+/* In a part, a numeral above the title already brings its own space. */
+.dissertation-part > .markdown-preview-sizer > .el-div + .el-h1 > h1,
+.print > .dissertation-part > .mod-frontmatter + div + div > h1 {
+  padding-block-start: 0;
+}
+
+/* The second class keeps the title in place while the numeral is being edited. */
+.is-live-preview.dissertation-part :is(.cm-callout, .HyperMD-callout) + .cm-line.HyperMD-header-1,
+.is-live-preview.dissertation-part :is(.cm-callout, .HyperMD-callout) + .cm-line + .cm-line.HyperMD-header-1 {
+  padding-block-start: var(--p-spacing);
 }
 
 :is(.dissertation-cover, .dissertation-dedication) > .markdown-preview-sizer > [class^="el-"],
